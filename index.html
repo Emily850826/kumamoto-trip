@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 熊本－由布院 家族自駕旅行手冊</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC, Noto Serif TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            morandi: {
+              cream: '#F5F2EB',      // 暖燕麥米主背景
+              card: '#FFFFFF',       // 純白卡片
+              sand: '#EBE6DC',       // 暖沙底色
+              sage: '#7A8B7C',       // 鼠尾草綠主色
+              sageDark: '#5E6F60',   // 深鼠尾草綠
+              sageLight: '#E5ECE6',  // 淺鼠尾草綠
+              blue: '#8397A5',       // 霧霾藍
+              blueLight: '#E5ECF0',  // 淺霧霾藍
+              latte: '#C8B29E',      // 暖奶茶色
+              latteLight: '#F2ECE4', // 淺暖奶茶色
+              clay: '#C99E8C',       // 陶土粉（重點提醒）
+              clayLight: '#F5EAE5',  // 淺陶土粉
+              ink: '#3A3D3B',        // 深炭灰文字
+              muted: '#737874',      // 柔和次要文字
+              border: '#E2DDD3',     // 細緻暖灰邊框
+            }
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(58, 61, 59, 0.05)',
+            'float': '0 10px 25px -5px rgba(58, 61, 59, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F5F2EB;
+      color: #3A3D3B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .donut-segment {
+      transition: stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease;
+    }
+
+    /* 列印 / 存成 PDF 紙本手冊專屬樣式 */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        padding-bottom: 0 !important;
+        font-size: 12pt;
+      }
+      header, nav, .no-print, button, form {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .view-section {
+        display: block !important;
+        margin-bottom: 24px !important;
+        page-break-inside: avoid;
+      }
+      #trip-hero-section {
+        border: 1px solid #CCC !important;
+        box-shadow: none !important;
+        margin-bottom: 16px !important;
+      }
+      .print-day-block {
+        page-break-inside: avoid;
+        margin-bottom: 18px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-12 antialiased selection:bg-morandi-sageLight selection:text-morandi-sageDark">
+
+  <!-- 頂部全域 Toast 提示訊息 -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-[90%] max-w-sm no-print"></div>
+
+  <!-- 頂部導航與旅程切換區 -->
+  <header class="sticky top-0 z-30 bg-morandi-cream/95 backdrop-blur-md border-b border-morandi-border no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-morandi-sage text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="car-front" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-serif text-base sm:text-lg font-bold tracking-tight text-morandi-ink">2027 熊本－由布院 家族自駕旅行手冊</h1>
+            <p class="text-[11px] text-morandi-muted">Family Road Trip Handbook · 九州五天四夜暖心同行</p>
+          </div>
+        </div>
+
+        <!-- 桌面版功能分頁切換 -->
+        <nav class="hidden md:flex items-center bg-morandi-sand/80 p-1 rounded-2xl border border-morandi-border/60">
+          <button onclick="switchMainTab('itinerary')" data-tab="itinerary" class="nav-tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i> 每日行程
+          </button>
+          <button onclick="switchMainTab('bookings')" data-tab="bookings" class="nav-tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="bed-double" class="w-4 h-4"></i> 住宿＆交通
+          </button>
+          <button onclick="switchMainTab('packing')" data-tab="packing" class="nav-tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="luggage" class="w-4 h-4"></i> 打包清單
+          </button>
+          <button onclick="switchMainTab('expenses')" data-tab="expenses" class="nav-tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="wallet" class="w-4 h-4"></i> 旅費記帳
+          </button>
+        </nav>
+
+        <!-- 列印手冊與重置按鈕 -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="printTravelHandbook()" title="列印或存成 PDF 紙本手冊" class="px-3 py-1.5 rounded-xl bg-white border border-morandi-border text-xs font-medium text-morandi-ink hover:bg-morandi-sand transition-colors flex items-center gap-1.5 shadow-2xs">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-morandi-sageDark"></i>
+            <span class="hidden sm:inline">列印 / PDF 手冊</span>
+          </button>
+          <button onclick="openResetModal()" title="恢復預設行程資料" class="p-2 rounded-xl text-morandi-muted hover:text-morandi-ink hover:bg-morandi-sand transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 旅程切換分頁條 (Trip Switcher) -->
+      <div class="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="trip-switcher-bar">
+        <!-- 由 JS 動態渲染旅程分頁 -->
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- 旅程總覽與倒數計時橫幅 (Hero Banner) -->
+    <section id="trip-hero-section" class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-morandi-border relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-morandi-sageLight/60 pointer-events-none"></div>
+      <div class="absolute right-20 -bottom-16 w-36 h-36 rounded-full bg-morandi-clayLight/60 pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2.5 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="hero-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-morandi-sageLight text-morandi-sageDark">
+              5天4夜 · 九州親子自駕
+            </span>
+            <span id="hero-dates" class="text-xs font-medium text-morandi-muted flex items-center gap-1">
+              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 2027/03/23 (二) – 03/27 (六) 21:05 返抵台中
+            </span>
+            <button onclick="openEditTripModal()" class="text-xs text-morandi-blue hover:underline flex items-center gap-1 ml-1 no-print">
+              <i data-lucide="edit-3" class="w-3 h-3"></i> 編輯旅程資訊
+            </button>
+          </div>
+
+          <h2 id="hero-title" class="font-serif text-xl sm:text-2xl font-bold text-morandi-ink leading-snug">
+            2027 熊本－由布院 5天4夜家族自駕之旅
+          </h2>
+
+          <!-- 同行成員標籤 -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5" id="hero-members"></div>
+
+          <!-- 天氣與穿搭小提醒膠囊 -->
+          <div class="mt-3 p-3 rounded-2xl bg-morandi-cream border border-morandi-border/80 flex items-start gap-2.5 text-xs sm:text-sm text-morandi-ink/90">
+            <div class="w-7 h-7 rounded-xl bg-morandi-blueLight text-morandi-blue flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="cloud-sun" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <span class="font-semibold text-morandi-ink">3月下旬九州氣候與親子自駕提醒：</span>
+              <span id="hero-weather" class="text-morandi-muted leading-relaxed"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 即時倒數計時卡片 (天、時、分、秒) -->
+        <div class="lg:w-72 shrink-0 bg-gradient-to-br from-morandi-sage to-morandi-sageDark text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-white/90 text-xs font-medium">
+            <span>距離 2027/03/23 出發還有</span>
+            <i data-lucide="plane-takeoff" class="w-4 h-4"></i>
+          </div>
+          <div class="my-2.5 grid grid-cols-4 gap-1.5 text-center" id="countdown-grid">
+            <div class="bg-white/15 rounded-xl py-2 px-1">
+              <div id="cd-days" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+              <div class="text-[10px] text-white/80 mt-1">天</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2 px-1">
+              <div id="cd-hours" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+              <div class="text-[10px] text-white/80 mt-1">時</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2 px-1">
+              <div id="cd-mins" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+              <div class="text-[10px] text-white/80 mt-1">分</div>
+            </div>
+            <div class="bg-white/15 rounded-xl py-2 px-1">
+              <div id="cd-secs" class="text-xl sm:text-2xl font-bold leading-none">--</div>
+              <div class="text-[10px] text-white/80 mt-1">秒</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-white/90 bg-white/15 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
+            <span id="hero-flight-brief" class="truncate">星宇 JX316 台中→熊本 / JX317 19:15→21:05</span>
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 ml-1"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 1：互動式每日行程表 (Itinerary)          -->
+    <!-- ========================================== -->
+    <section id="view-itinerary" class="view-section space-y-4 animate-fade-in">
+      <!-- 天數切換列與操作按鈕 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="day-pills-container"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleShowAllDays()" id="btn-show-all-days" class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-morandi-sand text-morandi-ink border border-morandi-border text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+            <i data-lucide="list-tree" class="w-4 h-4 text-morandi-blue"></i> <span>展開全五天總覽</span>
+          </button>
+          <button onclick="openItemModal()" class="px-4 py-2.5 rounded-2xl bg-morandi-sage hover:bg-morandi-sageDark text-white text-xs sm:text-sm font-medium shadow-sm transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i> 新增行程
+          </button>
+        </div>
+      </div>
+
+      <!-- 行程內容容器 (支援單日檢視或全五天總覽) -->
+      <div id="itinerary-content-wrapper" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 2：住宿＆交通資訊卡 (Booking Cards)      -->
+    <!-- ========================================== -->
+    <section id="view-bookings" class="view-section hidden space-y-6 animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-morandi-ink">住宿＆交通資訊卡</h3>
+          <p class="text-xs text-morandi-muted">內建三間精選住宿與航班／TOYOTA 租車資訊，可一鍵複製名稱導航或開啟 Google Maps</p>
+        </div>
+        <button onclick="openBookingModal()" class="no-print px-3.5 py-2 rounded-2xl bg-morandi-blue hover:opacity-90 text-white text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1.5">
+          <i data-lucide="plus" class="w-4 h-4"></i> 新增資訊卡
+        </button>
+      </div>
+
+      <!-- 住宿區塊 -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-bold text-morandi-sageDark flex items-center gap-1.5">
+          <i data-lucide="bed-double" class="w-4 h-4"></i> 精選住宿安排（共 4 晚）
+        </h4>
+        <div id="hotels-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- 交通移動區塊 -->
+      <div class="space-y-3 pt-2">
+        <h4 class="text-sm font-bold text-morandi-blue flex items-center gap-1.5">
+          <i data-lucide="car" class="w-4 h-4"></i> 航班、TOYOTA 租車與市區移動
+        </h4>
+        <div id="transport-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 3：智慧打包清單 (Smart Packing Checklist) -->
+    <!-- ========================================== -->
+    <section id="view-packing" class="view-section hidden space-y-5 animate-fade-in">
+      <div class="bg-white rounded-3xl p-5 shadow-soft border border-morandi-border">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-morandi-ink">家族自駕＆親子打包進度</h3>
+            <p class="text-xs text-morandi-muted">專為「三代同堂＋兩歲幼兒 Freya＋九州自駕與豪華露營」量身訂製</p>
+          </div>
+          <div class="text-right">
+            <span id="packing-percent" class="text-2xl font-bold text-morandi-sageDark">0%</span>
+            <p id="packing-stats" class="text-xs text-morandi-muted">已準備 0 / 0 件物品</p>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-morandi-sand rounded-full overflow-hidden">
+          <div id="packing-progress-bar" class="h-full bg-morandi-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <!-- 快速新增物品表單 -->
+        <form onsubmit="handleAddPackingItem(event)" class="no-print mt-4 pt-4 border-t border-morandi-border/70 flex flex-col sm:flex-row gap-2">
+          <select id="new-packing-category" class="px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm text-morandi-ink focus:outline-none focus:border-morandi-sage">
+            <option value="docs">🪪 證件與自駕必備</option>
+            <option value="baby">🧸 兩歲幼兒隨身（Freya）</option>
+            <option value="clothes">🧥 衣物與露營保暖</option>
+            <option value="tech">🔌 車用與電子設備</option>
+          </select>
+          <input type="text" id="new-packing-name" placeholder="輸入要新增的物品名稱（例如：Freya 車上安撫點心盒）..." required class="flex-1 px-3.5 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-morandi-sage hover:bg-morandi-sageDark text-white text-sm font-medium transition-colors shrink-0">
+            加入清單
+          </button>
+        </form>
+      </div>
+
+      <div id="packing-categories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 分頁 4：旅費記帳本 (Expense Tracker)           -->
+    <!-- ========================================== -->
+    <section id="view-expenses" class="view-section hidden space-y-5 animate-fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-3xl p-5 shadow-soft border border-morandi-border flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-morandi-border/70">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-morandi-ink">旅費記帳本與分類統計</h3>
+              <p class="text-xs text-morandi-muted">支援日幣 JPY / 台幣 TWD 雙幣輸入、付款人標記與即時匯率換算</p>
+            </div>
+            <div class="flex items-center gap-2 bg-morandi-cream px-3 py-1.5 rounded-xl border border-morandi-border">
+              <span class="text-xs text-morandi-muted">匯率 1 JPY =</span>
+              <input type="number" step="0.001" id="exchange-rate-input" onchange="updateExchangeRate(this.value)" class="w-16 text-xs font-bold text-morandi-ink bg-white px-2 py-1 rounded-lg border border-morandi-border text-center focus:outline-none focus:border-morandi-sage" />
+              <span class="text-xs text-morandi-muted">TWD</span>
+            </div>
+          </div>
+
+          <div class="my-5 flex flex-col sm:flex-row items-center gap-6">
+            <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 36 36" class="w-full h-full -rotate-90" id="expense-donut-svg">
+                <circle cx="18" cy="18" r="15.9155" fill="transparent" stroke="#EBE6DC" stroke-width="3.8"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                <span class="text-[10px] text-morandi-muted">約合台幣總計</span>
+                <span id="total-twd-display" class="text-base font-bold text-morandi-ink">NT$ 0</span>
+              </div>
+            </div>
+
+            <div class="flex-1 w-full space-y-3" id="expense-category-bars"></div>
+          </div>
+
+          <div class="bg-morandi-sand/70 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-morandi-ink">
+            <span>日幣支出累計：<strong id="total-jpy-display">¥ 0</strong></span>
+            <span>平均每位大人分攤（不含兩歲幼兒）：<strong id="per-adult-display" class="text-morandi-sageDark">NT$ 0</strong></span>
+          </div>
+        </div>
+
+        <!-- 新增花費表單 -->
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-morandi-border no-print">
+          <h4 class="text-base font-bold text-morandi-ink mb-3 flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-morandi-sage"></i> 新增一筆花費
+          </h4>
+          <form onsubmit="handleAddExpense(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-medium text-morandi-muted mb-1">消費項目名稱</label>
+              <input type="text" id="exp-title" placeholder="例如：IMAKIN食堂 赤牛丼午餐" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-morandi-muted mb-1">分類</label>
+                <select id="exp-category" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage">
+                  <option value="transport">🚗 交通租車</option>
+                  <option value="hotel">🏨 住宿露營</option>
+                  <option value="food">🍜 餐飲美食</option>
+                  <option value="shopping">🎟️ 門票購物</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-morandi-muted mb-1">付款人</label>
+                <select id="exp-payer" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage">
+                  <option value="品絜">品絜</option>
+                  <option value="瑋哥">瑋哥</option>
+                  <option value="村哥">村哥</option>
+                  <option value="青姊">青姊</option>
+                  <option value="超哥">超哥</option>
+                  <option value="公費">公費</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-morandi-muted mb-1">幣別</label>
+                <select id="exp-currency" class="w-full px-2.5 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage">
+                  <option value="JPY">JPY ¥</option>
+                  <option value="TWD">TWD $</option>
+                </select>
+              </div>
+              <div class="col-span-2">
+                <label class="block text-xs font-medium text-morandi-muted mb-1">金額</label>
+                <input type="number" id="exp-amount" min="1" step="any" placeholder="0" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-morandi-sage hover:bg-morandi-sageDark text-white text-sm font-medium shadow-sm transition-colors mt-1">
+              儲存這筆花費
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- 記帳明細列表 -->
+      <div class="bg-white rounded-3xl p-5 shadow-soft border border-morandi-border">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="text-base font-bold text-morandi-ink">旅費支出明細</h4>
+          <button onclick="clearAllExpenses()" class="no-print text-xs text-morandi-muted hover:text-morandi-clay">清空明細</button>
+        </div>
+        <div id="expense-list" class="divide-y divide-morandi-border/60"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 手機版底部固定導航列 -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-morandi-border px-2 py-1.5 flex items-center justify-around shadow-float no-print">
+    <button onclick="switchMainTab('itinerary')" data-tab="itinerary" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-xs font-medium transition-colors">
+      <i data-lucide="calendar-days" class="w-5 h-5"></i>
+      <span>行程</span>
+    </button>
+    <button onclick="switchMainTab('bookings')" data-tab="bookings" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-xs font-medium transition-colors">
+      <i data-lucide="bed-double" class="w-5 h-5"></i>
+      <span>住宿交通</span>
+    </button>
+    <button onclick="switchMainTab('packing')" data-tab="packing" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-xs font-medium transition-colors">
+      <i data-lucide="luggage" class="w-5 h-5"></i>
+      <span>打包</span>
+    </button>
+    <button onclick="switchMainTab('expenses')" data-tab="expenses" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-xs font-medium transition-colors">
+      <i data-lucide="wallet" class="w-5 h-5"></i>
+      <span>記帳</span>
+    </button>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- 彈出視窗 1：新增 / 編輯行程項目 Modal         -->
+  <!-- ========================================== -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-float border border-morandi-border animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="item-modal-title" class="font-serif text-lg font-bold text-morandi-ink">新增行程項目</h3>
+        <button onclick="closeModal('item-modal')" class="p-1.5 rounded-xl text-morandi-muted hover:bg-morandi-sand">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveItineraryItem(event)" class="space-y-3">
+        <input type="hidden" id="edit-item-id" />
+        <input type="hidden" id="edit-item-day" />
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-medium text-morandi-muted mb-1">時間</label>
+            <input type="time" id="item-time" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-morandi-muted mb-1">停留時間</label>
+            <input type="text" id="item-duration" placeholder="例如：停留 1時00分" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-morandi-muted mb-1">地點分類</label>
+            <select id="item-category" class="w-full px-2.5 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm">
+              <option value="spot">🏞️ 景點漫遊</option>
+              <option value="food">🍜 美食餐廳</option>
+              <option value="drive">🚗 自駕交通</option>
+              <option value="hotel">🏨 住宿休息</option>
+              <option value="shop">🛍️ 逛街採買</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">地點 / 活動名稱</label>
+          <input type="text" id="item-title" placeholder="例如：草千里（草千里之濱）" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">Google Maps 搜尋關鍵字（用於一鍵導航）</label>
+          <input type="text" id="item-map-query" placeholder="留空則自動使用上方地點名稱搜尋" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">自駕與親子／長輩貼心備註</label>
+          <textarea id="item-note" rows="3" placeholder="輸入推車動線、安全座椅、餐廳抽號碼牌或休息提醒..." class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('item-modal')" class="px-4 py-2 rounded-xl bg-morandi-sand text-morandi-ink text-sm font-medium">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-morandi-sage hover:bg-morandi-sageDark text-white text-sm font-medium">儲存行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈出視窗 2：新增住宿 / 交通卡片 Modal         -->
+  <!-- ========================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-float border border-morandi-border animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-lg font-bold text-morandi-ink">新增住宿 / 交通資訊卡</h3>
+        <button onclick="closeModal('booking-modal')" class="p-1.5 rounded-xl text-morandi-muted hover:bg-morandi-sand">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveBookingCard(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">卡片類型</label>
+          <select id="booking-type" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm">
+            <option value="hotel">🏨 住宿飯店 / 露營</option>
+            <option value="car">🚗 租車自駕資訊</option>
+            <option value="flight">✈️ 航班資訊</option>
+            <option value="transit">🚃 市區電車 / 機場巴士</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">標題名稱</label>
+          <input type="text" id="booking-title" placeholder="例如：OMO5 熊本 by 星野集團" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">日期 / 副標題</label>
+          <input type="text" id="booking-subtitle" placeholder="例如：2027/03/25 – 03/27 (2晚)" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">區域 / 地址</label>
+          <input type="text" id="booking-location" placeholder="例如：熊本市中央区手取本町5-1（下通商店街入口）" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">特色與親子／自駕備註</label>
+          <textarea id="booking-details" rows="2" placeholder="輸入重要確認事項..." class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">一鍵複製與導航關鍵字</label>
+          <input type="text" id="booking-copytext" placeholder="例如：OMO5 熊本 by 星野グループ" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('booking-modal')" class="px-4 py-2 rounded-xl bg-morandi-sand text-morandi-ink text-sm font-medium">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-morandi-blue text-white text-sm font-medium">新增卡片</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈出視窗 3：新增 / 編輯旅程資訊 Modal         -->
+  <!-- ========================================== -->
+  <div id="trip-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-float border border-morandi-border animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="trip-modal-title" class="font-serif text-lg font-bold text-morandi-ink">編輯旅程資訊</h3>
+        <button onclick="closeModal('trip-modal')" class="p-1.5 rounded-xl text-morandi-muted hover:bg-morandi-sand">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveTripMeta(event)" class="space-y-3">
+        <input type="hidden" id="trip-form-mode" value="edit" />
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">旅程短標籤（顯示於切換按鈕）</label>
+          <input type="text" id="trip-short-name" placeholder="例如：2027 熊本-由布院" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">旅程完整標題</label>
+          <input type="text" id="trip-full-title" placeholder="例如：2027 熊本－由布院 5天4夜家族自駕之旅" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-medium text-morandi-muted mb-1">出發日期</label>
+            <input type="date" id="trip-start-date" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-morandi-muted mb-1">回程日期</label>
+            <input type="date" id="trip-end-date" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">同行成員（請用頓號或逗號分隔）</label>
+          <input type="text" id="trip-members-input" placeholder="品絜、瑋哥、Freya（2歲）、村哥、青姊、超哥" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-morandi-muted mb-1">天氣與親子自駕提醒</label>
+          <textarea id="trip-weather-input" rows="2" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('trip-modal')" class="px-4 py-2 rounded-xl bg-morandi-sand text-morandi-ink text-sm font-medium">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-morandi-sage text-white text-sm font-medium">確認儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 彈出視窗 4：恢復預設資料確認 Modal            -->
+  <!-- ========================================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-float border border-morandi-border animate-fade-in text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-morandi-clayLight text-morandi-clay mx-auto flex items-center justify-center">
+        <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h3 class="font-serif text-base font-bold text-morandi-ink">要恢復預設的《2027熊本-由布院》行程嗎？</h3>
+        <p class="text-xs text-morandi-muted mt-1 leading-relaxed">這將會清除您手動修改的行程、打包勾選與記帳紀錄，還原成完整的預設行程資料。</p>
+      </div>
+      <div class="flex gap-2 justify-center pt-1">
+        <button onclick="closeModal('reset-modal')" class="flex-1 py-2.5 rounded-xl bg-morandi-sand text-morandi-ink text-sm font-medium">先不要</button>
+        <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-xl bg-morandi-clay text-white text-sm font-medium">確認還原</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 預設資料結構 (更新 Storage Key 為 v10 載入 A 列車事前受付與 1 號車廂劃位攻略)
+    // =========================================================================
+    const STORAGE_KEY = 'travel_handbook_2027_kumamoto_v10';
+
+    const DEFAULT_DATA = {
+      activeTripId: 'trip-kumamoto-2027',
+      exchangeRate: 0.215,
+      trips: [
+        {
+          id: 'trip-kumamoto-2027',
+          shortName: '2027 熊本-由布院',
+          fullTitle: '2027 熊本－由布院 5天4夜家族自駕之旅',
+          badge: '5天4夜 · 5大1小九州親子自駕',
+          startDate: '2027-03-23',
+          endDate: '2027-03-27',
+          dateDisplay: '2027/03/23 (二) – 03/27 (六) 21:05 返抵台中',
+          flightBrief: '星宇 JX316 台中→熊本 / JX317 19:15→21:05',
+          members: ['品絜', '瑋哥', 'Freya（2歲）', '村哥', '青姊', '超哥'],
+          weatherNote: '3月下旬九州氣溫約 8°C–18°C，阿蘇山區與由布院早晚偏涼（約 5°C–10°C），建議採洋蔥式穿搭並為長輩與 Freya 準備防風外套與帽子。',
+          days: [
+            {
+              dayNum: 1,
+              date: '2027/03/23 (週二)',
+              theme: '星宇直飛出發・熊本機場直接取車入住大津町',
+              items: [
+                {
+                  id: 'km-d1-0',
+                  time: '12:30',
+                  duration: '停留 03時15分',
+                  category: 'drive',
+                  title: '星宇航空 JX316｜臺中國際機場 (RMQ) 出發',
+                  mapQuery: '臺中國際機場',
+                  note: '建議抓起飛前 2 小時抵達台中機場辦理報到與行李託運（實際起飛時間依航空公司最新時刻表為準）。帶長輩與兩歲幼兒 Freya 可善用優先登機服務，並確認嬰兒推車機邊託運！',
+                  completed: false
+                },
+                {
+                  id: 'km-d1-1',
+                  time: '18:15',
+                  duration: '停留 00時45分',
+                  category: 'drive',
+                  title: '阿蘇熊本機場 (KMJ) 抵達＆入境',
+                  mapQuery: '阿蘇くまもと空港',
+                  note: '領取行李與嬰兒推車後，搭乘免費接駁車前往租車中心（營業至 20:00，建議事先登錄班機號碼）。',
+                  completed: false
+                },
+                {
+                  id: 'km-d1-2',
+                  time: '19:00',
+                  duration: '停留 00時40分',
+                  category: 'drive',
+                  title: '豐田租車 熊本機場店 (TOYOTA Rent a Car Kumamoto Airport)',
+                  mapQuery: 'トヨタレンタカー 熊本空港店',
+                  note: '辦理取車手續、確認兒童安全座椅安裝、ETC 卡租借與行前車況檢查（記得備妥台灣駕照正本、日文譯本與護照）。',
+                  completed: false
+                },
+                {
+                  id: 'km-d1-3',
+                  time: '19:50',
+                  duration: '停留 01時00分',
+                  category: 'hotel',
+                  title: '大津町熊本STATION ONE',
+                  mapQuery: 'ホテルルートイン阿蘇くまもと空港駅前 大津町',
+                  note: '自駕約 10–12 分鐘抵達飯店辦理入住（設有停車場），周邊採買隔日早餐與水。',
+                  completed: false
+                }
+              ]
+            },
+            {
+              dayNum: 2,
+              date: '2027/03/24 (週三)',
+              theme: '飯店悠閒出發・阿蘇絕景美食・入住豪華露營',
+              items: [
+                {
+                  id: 'km-d2-1',
+                  time: '09:00',
+                  duration: '停留 00時00分',
+                  category: 'hotel',
+                  title: '大津町熊本STATION ONE 出發',
+                  mapQuery: '肥後大津駅',
+                  note: '昨晚已於機場取車，今天睡飽用完早餐後直接從飯店自駕上阿蘇山，省去來回取車時間！',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-2',
+                  time: '09:45',
+                  duration: '停留 00時35分',
+                  category: 'spot',
+                  title: '草千里（草千里之濱）',
+                  mapQuery: '草千里ヶ浜',
+                  note: '阿蘇火山口草原散步、近距離看馬兒吃草！今天不用趕動物園，可以從容拍照欣賞壯闊草原，山區風較大記得幫長輩與 Freya 戴好帽子與防風外套。',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-3',
+                  time: '10:28',
+                  duration: '停留 00時05分',
+                  category: 'spot',
+                  title: '米塚',
+                  mapQuery: '米塚 阿蘇',
+                  note: '沿途車窗欣賞可愛抹茶布丁形狀的火山丘（周邊無停車場，放慢車速於車上欣賞拍照即可）。',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-4',
+                  time: '10:55',
+                  duration: '停留 01時30分',
+                  category: 'food',
+                  title: 'IMAKIN食堂 牛排丼',
+                  mapQuery: 'いまきん食堂 阿蘇内牧',
+                  note: '阿蘇內牧溫泉超人氣赤牛丼名店！已預留充裕排隊與用餐時間（約 1.5 小時），抵達後先派一人抽號碼牌，等待時可帶 Freya 在內牧溫泉街悠閒散步。',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-5',
+                  time: '12:35',
+                  duration: '停留 00時15分',
+                  category: 'spot',
+                  title: '大觀峰',
+                  mapQuery: '大観峰 阿蘇',
+                  note: '360 度俯瞰阿蘇五岳與壯麗涅槃像！停車場旁即有展望台、霜淇淋小店與洗手間，對長輩與推車十分友善。',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-6',
+                  time: '12:55',
+                  duration: '停留 00時00分',
+                  category: 'drive',
+                  title: 'ミルクロード (Milk Road)',
+                  mapQuery: 'ミルクロード 阿蘇',
+                  note: '絕美高原景觀公路兜風前往由布院・別府山區（車程約 1.5 小時），剛好讓 Freya 在安全座椅上安穩午睡補充體力。',
+                  completed: false
+                },
+                {
+                  id: 'km-d2-7',
+                  time: '15:15',
+                  duration: '停留 01時00分',
+                  category: 'hotel',
+                  title: 'GRAND VERDE RESORT',
+                  mapQuery: 'グランヴェルデリゾート',
+                  note: '準時入住豪華球形帳篷露營區！就在九州自然動物園旁（車程僅約 8 分鐘），帳篷內附冷暖氣與獨立衛浴，下午帶長輩與 Freya 散步拍照、泡溫泉與享用豐盛晚餐，養足精神明天一早衝動物園！',
+                  completed: false
+                }
+              ]
+            },
+            {
+              dayNum: 3,
+              date: '2027/03/25 (週四)',
+              theme: '早場九州自然動物園・由布院散策・17:30 熊本還車',
+              items: [
+                {
+                  id: 'km-d3-1',
+                  time: '08:25',
+                  duration: '停留 00時00分',
+                  category: 'hotel',
+                  title: 'GRAND VERDE RESORT 退房出發',
+                  mapQuery: 'グランヴェルデリゾート',
+                  note: '距離動物園僅約 8 分鐘車程，吃完早餐整理行李準時出發，搶開園第一批入場！',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-2',
+                  time: '08:40',
+                  duration: '停留 02時30分',
+                  category: 'spot',
+                  title: '九州自然動物公園 African Safari',
+                  mapQuery: '九州自然動物公園アフリカンサファリ',
+                  note: '開園前抵達搶購早場叢林巴士（Jungle Bus）餵食獅子與長頸鹿！搭乘後還可帶 Freya 到袋鼠區、迷你馬與小動物互動區近距離接觸，早上動物精神最好、拍照光線也最美。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-3',
+                  time: '11:40',
+                  duration: '停留 00時50分',
+                  category: 'spot',
+                  title: '湯布院花卉村 (Yufuin Floral Village)',
+                  mapQuery: '湯布院フローラルヴィレッジ',
+                  note: '自駕下山約 30 分鐘抵達由布院！歐風童話小屋街區，有貓頭鷹與可愛小動物，建議停車在金鱗湖周邊停車場一次步行串聯。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-4',
+                  time: '12:35',
+                  duration: '停留 01時00分',
+                  category: 'food',
+                  title: '由布釜飯 「心」金鱗湖本店',
+                  mapQuery: '由布まぶし 心 金鱗湖本店',
+                  note: '必吃豐後牛、地雞與鰻魚三吃釜飯！建議事先預約或派一人先登記候位，長輩與 Freya 可先在金鱗湖畔樹蔭下休息散步。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-5',
+                  time: '13:40',
+                  duration: '停留 00時45分',
+                  category: 'spot',
+                  title: '金鱗湖 (Kinrin Lake) ＆ 湯之坪街道散步',
+                  mapQuery: '金鱗湖',
+                  note: '湖畔平坦好推嬰兒車，拍完湖景後沿湯之坪街道輕鬆散步買伴手禮（可順道外帶 B-speak 生乳捲或賞花布丁）。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-6',
+                  time: '14:30',
+                  duration: '停留 00時00分',
+                  category: 'drive',
+                  title: '由布院自駕返回熊本市區（經やまなみハイウェイ / 高速道路）',
+                  mapQuery: '由布院駅',
+                  note: '準時從由布院出發返回熊本（車程約 2 小時 15 分～2 小時 30 分），剛好讓長輩與 Freya 在車上小憩午睡。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-7',
+                  time: '15:30',
+                  duration: '停留 00時15分',
+                  category: 'spot',
+                  title: '道之驛 阿蘇 (Aso Roadside Station) 彈性休息',
+                  mapQuery: '道の駅 阿蘇',
+                  note: '視車上長輩與孩子上廁所需求彈性停靠 15 分鐘，順便買瓶阿蘇鮮奶補給。',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-8',
+                  time: '17:15',
+                  duration: '停留 00時15分',
+                  category: 'hotel',
+                  title: 'OMO5 熊本 by 星野集團（先下行李與家人）',
+                  mapQuery: 'OMO5熊本 by 星野リゾート',
+                  note: '先將大件行李、長輩與 Freya 載至飯店門口卸下，駕駛再獨自開往大甲橋店還車，省去全家搬行李奔波！',
+                  completed: false
+                },
+                {
+                  id: 'km-d3-9',
+                  time: '17:30',
+                  duration: '停留 00時15分',
+                  category: 'drive',
+                  title: 'TOYOTA Rent a Car 大甲橋店 (Daikobashi Branch) 還車',
+                  mapQuery: 'トヨタレンタカー 大甲橋店',
+                  note: '約 17:30 完成甲租乙還手續（記得還車前加滿油並保留收據），還車後步行約 6–8 分鐘即可返回 OMO5 熊本與家人會合。',
+                  completed: false
+                }
+              ]
+            },
+            {
+              dayNum: 4,
+              date: '2027/03/26 (週五)',
+              theme: 'JR觀光列車「坐A列車去吧」・三角港海鮮午餐・熊本城',
+              items: [
+                {
+                  id: 'km-d4-1',
+                  time: '09:30',
+                  duration: '停留 00時45分',
+                  category: 'drive',
+                  title: 'OMO5 熊本 出發前往 JR 熊本站',
+                  mapQuery: '熊本駅',
+                  note: '5 大 1 小建議直接請飯店櫃台幫忙叫兩台計程車前往 JR 熊本站（車程約 10 分鐘，免推嬰兒車上下路面電車最輕鬆），提早抵達站內買點心與拍照。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-2',
+                  time: '10:21',
+                  duration: '車程 01時09分',
+                  category: 'drive',
+                  title: '搭乘 JR 觀光列車「坐 A 列車去吧 1 號」（熊本 → 三角）',
+                  mapQuery: '熊本駅',
+                  note: '大人 ¥2,650／人、2 歲 Freya 免費不佔位！搶票攻略：2027/02/19（前一週）先上 JR 九州官網提交「事前受付」自動預約申請，2027/02/26 台灣時間 09:00 正式開賣確認！首選「1 號車廂」右側靠海「A、B 席」（離 A-TRAIN BAR 吧台、半圓沙發區與紀念章最近，一路賞有明海海景）。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-3',
+                  time: '11:30',
+                  duration: '停留 02時00分',
+                  category: 'food',
+                  title: '三角港＆海之金字塔散步 ＋ 三角港海景海鮮午餐',
+                  mapQuery: '三角港 海のピラミッド',
+                  note: '在三角港停留充裕的 2 小時！步行 2 分鐘先拍白色螺旋「海之金字塔」，接著到港邊海景餐廳（如漁師の館或物產館周邊）悠閒享用現撈海鮮丼與天草鯛魚料理。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-4',
+                  time: '13:31',
+                  duration: '車程 00時52分',
+                  category: 'drive',
+                  title: '搭乘 JR 三角線普通車 返回熊本站（14:23 抵達）',
+                  mapQuery: '三角駅',
+                  note: '回程搭乘一般 JR 三角線普通車（大人僅 ¥860、Freya 免費），吹冷氣慢悠悠看海景返回熊本站，再轉乘計程車或市電前往城彩苑。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-5',
+                  time: '14:40',
+                  duration: '停留 00時35分',
+                  category: 'food',
+                  title: '櫻之馬場 城彩苑 午茶散步',
+                  mapQuery: '桜の馬場 城彩苑',
+                  note: '就在熊本城山腳下！江戶風情美食街享用海膽可樂餅、熊本熊人形燒等特色小吃，設有哺乳室與無障礙洗手間。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-6',
+                  time: '15:15',
+                  duration: '停留 01時15分',
+                  category: 'spot',
+                  title: '熊本城 天守閣',
+                  mapQuery: '熊本城',
+                  note: '走空中特別參觀步道欣賞壯觀石垣與天守閣！天守閣內設有電梯，推嬰兒車與長輩同行也能輕鬆登頂眺望熊本市景。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-7',
+                  time: '16:40',
+                  duration: '停留 00時35分',
+                  category: 'hotel',
+                  title: 'OMO5 熊本 by 星野集團（回房小憩）',
+                  mapQuery: 'OMO5熊本 by 星野リゾート',
+                  note: '先回房讓村哥、青姊與 Freya 歇腳、放戰利品並使用洗手間，傍晚再輕裝下樓吃晚餐。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-8',
+                  time: '17:15',
+                  duration: '停留 01時00分',
+                  category: 'food',
+                  title: '熊本拉麵黑亭 熊本下通店',
+                  mapQuery: '熊本ラーメン黒亭 下通店',
+                  note: '焦香蒜油與雙蛋黃招牌熊本拉麵！17:15 左右提早入店可避開晚餐尖峰排隊人潮。',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-9',
+                  time: '18:20',
+                  duration: '停留 01時30分',
+                  category: 'shop',
+                  title: '熊本鶴屋百貨 ＆ Swiss Konditorei 洋菓子',
+                  mapQuery: 'スイス コンディトライ 下通店',
+                  note: '逛鶴屋百貨地下美食街買當季草莓與水果（留意百貨 19:00 營業結束），再到 Swiss 買招牌栗子蛋糕回 OMO5 頂樓「凹凸露台」邊賞熊本城夜景邊享用！',
+                  completed: false
+                }
+              ]
+            },
+            {
+              dayNum: 5,
+              date: '2027/03/27 (週六)',
+              theme: '熊本熊部長見面會・勝烈亭炸豬排・星宇 JX317 返抵台中',
+              items: [
+                {
+                  id: 'km-d5-1',
+                  time: '10:00',
+                  duration: '停留 00時15分',
+                  category: 'hotel',
+                  title: 'OMO5 熊本 by 星野集團 退房＆寄放行李',
+                  mapQuery: 'OMO5熊本 by 星野リゾート',
+                  note: '辦理退房後將大件行李寄放在飯店櫃台，輕鬆步行 3 分鐘前往鶴屋百貨東館找熊本熊部長！',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-2',
+                  time: '10:30',
+                  duration: '停留 01時15分',
+                  category: 'spot',
+                  title: '熊本熊廣場 (Kumamon Square)',
+                  mapQuery: 'くまモンスクエア',
+                  note: '就在飯店旁的鶴屋百貨東館 1 樓！週六通常有熱鬧的 11:00 部長見面會（出發前可再上官網確認時間），帶 Freya 近距離看熊本熊唱跳並採買限定周邊。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-3',
+                  time: '12:00',
+                  duration: '停留 01時15分',
+                  category: 'food',
+                  title: '勝烈亭 新市街本店',
+                  mapQuery: '勝烈亭 新市街本店',
+                  note: '米其林推薦鹿兒島六白黑豚厚切炸豬排！看完部長表演剛好接著吃午餐，白飯、高麗菜絲與味噌湯皆可續加。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-4',
+                  time: '13:20',
+                  duration: '停留 01時20分',
+                  category: 'shop',
+                  title: '唐吉訶德 熊本下通店',
+                  mapQuery: 'ドン・キホーテ 熊本下通店',
+                  note: '最後補齊藥妝、零食與幼兒用品，滿額記得辦理免稅手續。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-5',
+                  time: '14:45',
+                  duration: '停留 01時15分',
+                  category: 'spot',
+                  title: '熊本市區午茶＆回飯店整理戰利品入箱',
+                  mapQuery: '下通商店街 熊本',
+                  note: '帶長輩與 Freya 找間咖啡廳休息吃甜點，並回到 OMO5 熊本領取行李、將戰利品妥善裝箱。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-6',
+                  time: '16:15',
+                  duration: '停留 00時55分',
+                  category: 'drive',
+                  title: '通町筋站 搭乘機場利木津巴士前往熊本機場',
+                  mapQuery: '通町筋 バス停 熊本',
+                  note: '飯店樓下即是「通町筋」巴士站！免預約直接排隊上車，車程約 45–50 分鐘直達阿蘇熊本機場航廈門口。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-7',
+                  time: '17:10',
+                  duration: '停留 02時05分',
+                  category: 'drive',
+                  title: '阿蘇熊本機場 (KMJ) 報到＆最後免稅店採買',
+                  mapQuery: '阿蘇くまもと空港',
+                  note: '起飛前 2 小時辦理星宇航空報到與行李託運，出境後還可逛熊本機場全新免稅店與美食區。',
+                  completed: false
+                },
+                {
+                  id: 'km-d5-8',
+                  time: '19:15',
+                  duration: '飛行 02時50分',
+                  category: 'drive',
+                  title: '星宇航空 JX317｜19:15 熊本出發 → 21:05 抵達臺中國際機場 (RMQ)',
+                  mapQuery: '臺中國際機場',
+                  note: '帶著滿滿的阿蘇草原回憶、動物園笑容與戰利品，平安快樂返抵台中溫暖的家！',
+                  completed: false
+                }
+              ]
+            }
+          ],
+          bookings: [
+            {
+              id: 'bk-km-h1',
+              type: 'hotel',
+              title: '大津町熊本STATION ONE',
+              subtitle: '2027/03/23 – 03/24（1 晚）',
+              location: '熊本縣菊池郡大津町（近肥後大津站）',
+              details: '首晚抵達熊本並於機場取車後的最佳落腳點！距離熊本機場車程僅約 10–12 分鐘且設有停車場，隔天 09:00 睡飽用完早餐即可直接自駕上阿蘇山。',
+              copyText: '大津町熊本STATION ONE 肥後大津駅'
+            },
+            {
+              id: 'bk-km-h2',
+              type: 'hotel',
+              title: 'GRAND VERDE RESORT',
+              subtitle: '2027/03/24 – 03/25（1 晚）',
+              location: '大分縣宇佐市安心院町（緊鄰九州自然動物園）',
+              details: '家庭豪華球形帳篷露營體驗！獨立衛浴與冷暖空調齊全，距離九州自然動物園車程僅約 8 分鐘，第 3 天退房即可直衝早場叢林巴士。',
+              copyText: 'グランヴェルデリゾート GRAND VERDE RESORT'
+            },
+            {
+              id: 'bk-km-h3',
+              type: 'hotel',
+              title: 'OMO5 熊本 by 星野集團',
+              subtitle: '2027/03/25 – 03/27（2 晚）',
+              location: '熊本市中央區手取本町 5-1（下通商店街入口・通町筋站旁）',
+              details: '星野集團都市觀光飯店，樓下即是上下通商店街、鶴屋百貨與機場巴士站，露台「凹凸露台」可直接眺望熊本城，推車與長輩移動零負擔。',
+              copyText: 'OMO5熊本 by 星野リゾート'
+            },
+            {
+              id: 'bk-km-t1',
+              type: 'flight',
+              title: '星宇航空 STARLUX｜台中 ↔ 熊本直飛',
+              subtitle: '去程 03/23 JX316（18:15 抵熊本）｜回程 03/27 JX317（19:15 熊本 → 21:05 台中）',
+              location: '臺中國際機場 (RMQ) ↔ 阿蘇熊本機場 (KMJ)',
+              details: '台中直飛九州省去桃園往返舟車勞頓！帶長輩與兩歲幼兒 Freya 記得申請嬰兒推車機邊託運與優先登機服務。',
+              copyText: 'STARLUX JX316 JX317 台中 熊本'
+            },
+            {
+              id: 'bk-km-t2',
+              type: 'car',
+              title: 'TOYOTA 租車（熊本機場店取 → 大甲橋店還）',
+              subtitle: '03/23 (二) 19:00 取車 → 03/25 (四) 17:30 甲租乙還',
+              location: '取車：豐田租車 熊本機場店 ｜ 還車：豐田租車 大甲橋店',
+              details: '熊本機場店營業至 20:00，預訂時務必事先登錄去程班機號碼（星宇 JX316）！取車需備妥「台灣駕照正本＋駕照日文譯本＋護照」，並確認兒童安全座椅安裝、ETC 卡與全險。',
+              copyText: 'トヨタレンタカー 熊本空港店 / 大甲橋店'
+            },
+            {
+              id: 'bk-km-t3',
+              type: 'transit',
+              title: 'JR 觀光列車「坐 A 列車去吧」＆ 機場利木津巴士',
+              subtitle: '03/26 10:21 熊本→三角觀光列車（回程搭一般 JR）｜ 03/27 16:15 通町筋直達機場',
+              location: 'JR 熊本站 ↔ JR 三角站 ／ 通町筋站（OMO5 熊本樓下）',
+              details: '去程搭 A 列車全車指定席（大人 ¥2,650、2 歲 Freya 免費）：2027/02/19（乘車日前一週）可先上 JR 九州官網提交「事前受付」預約申請，2027/02/26 台灣時間 09:00 正式開賣確認，首選「1 號車廂」右側靠海 A、B 席（離吧台與蓋章處最近）；回程於三角港吃完午餐後搭 13:31 JR 普通車（大人 ¥860）；最後一天從通町筋搭機場巴士直達航廈。',
+              copyText: '特急 A列車で行こう 熊本駅'
+            }
+          ],
+          packing: [
+            { id: 'pk-1', category: 'docs', name: '全家護照正本（確認效期大於 6 個月）', checked: true },
+            { id: 'pk-2', category: 'docs', name: '台灣駕照正本 ＋ 駕照日文譯本（正副駕駛皆帶）', checked: true },
+            { id: 'pk-3', category: 'docs', name: 'Visit Japan Web 入境＆海關 QR Code 截圖', checked: false },
+            { id: 'pk-4', category: 'docs', name: '日幣現金、海外高回饋信用卡、旅遊平安不便險保單', checked: false },
+            { id: 'pk-5', category: 'baby', name: '輕便型可折疊嬰兒推車（機邊託運＆車廂好收納）', checked: true },
+            { id: 'pk-6', category: 'baby', name: 'Freya 尿布（約 25 片）、濕紙巾、拋棄式圍兜與食物剪', checked: false },
+            { id: 'pk-7', category: 'baby', name: '幼兒保溫水壺、常備退燒/感冒藥水、耳溫槍與防蚊貼', checked: false },
+            { id: 'pk-8', category: 'baby', name: '車程安撫小物（小繪本、貼紙書、米餅與小點心）', checked: false },
+            { id: 'pk-9', category: 'clothes', name: '洋蔥式穿搭衣物（阿蘇山區與由布院早晚防風外套）', checked: false },
+            { id: 'pk-10', category: 'clothes', name: '長輩好走防滑健走鞋、保暖毛帽與輕便折疊傘', checked: false },
+            { id: 'pk-11', category: 'clothes', name: '露營與溫泉用個人保養品、保濕乳液（日本氣候較乾）', checked: false },
+            { id: 'pk-12', category: 'tech', name: '車用手機支架、雙孔車充頭與充電線（自駕導航必備）', checked: true },
+            { id: 'pk-13', category: 'tech', name: '日本上網 eSIM / 漫遊開通、行動電源與多孔萬用轉接頭', checked: false }
+          ],
+          expenses: [
+            { id: 'ex-km-1', title: 'TOYOTA 租車 3 日（含安全座椅、ETC、全險與甲租乙還）', category: 'transport', payer: '瑋哥', currency: 'JPY', amount: 34500 },
+            { id: 'ex-km-2', title: 'GRAND VERDE RESORT 豪華球形帳篷露營（一泊二食）', category: 'hotel', payer: '品絜', currency: 'JPY', amount: 68000 },
+            { id: 'ex-km-3', title: 'OMO5 熊本 by 星野集團（2 晚家庭房）', category: 'hotel', payer: '品絜', currency: 'TWD', amount: 18500 },
+            { id: 'ex-km-4', title: 'JR 觀光列車「坐 A 列車去吧」去程＋回程普通車（5 大 1 小）', category: 'transport', payer: '超哥', currency: 'JPY', amount: 17550 },
+            { id: 'ex-km-5', title: '九州自然動物公園門票＆早場叢林巴士', category: 'shopping', payer: '村哥', currency: 'JPY', amount: 19500 },
+            { id: 'ex-km-6', title: 'IMAKIN食堂 赤牛丼＆由布釜飯「心」全家午餐', category: 'food', payer: '青姊', currency: 'JPY', amount: 24000 }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. 狀態管理與初始化
+    // =========================================================================
+    let appState = loadAppState();
+    let currentMainTab = 'itinerary';
+    let selectedDayNum = 1;
+    let showAllDays = false;
+    let countdownTimer = null;
+
+    const CATEGORY_META = {
+      spot: { label: '景點漫遊', icon: 'map-pin', badgeBg: 'bg-morandi-sageLight', badgeText: 'text-morandi-sageDark', dotColor: 'bg-morandi-sage' },
+      food: { label: '美食餐廳', icon: 'utensils', badgeBg: 'bg-morandi-clayLight', badgeText: 'text-morandi-clay', dotColor: 'bg-morandi-clay' },
+      drive: { label: '自駕移動', icon: 'car', badgeBg: 'bg-morandi-blueLight', badgeText: 'text-morandi-blue', dotColor: 'bg-morandi-blue' },
+      hotel: { label: '住宿休息', icon: 'bed-double', badgeBg: 'bg-morandi-latteLight', badgeText: 'text-amber-800', dotColor: 'bg-morandi-latte' },
+      shop: { label: '逛街採買', icon: 'shopping-bag', badgeBg: 'bg-purple-50', badgeText: 'text-purple-700', dotColor: 'bg-purple-400' }
+    };
+
+    const PACKING_CAT_META = {
+      docs: { title: '🪪 證件與自駕必備', color: 'text-morandi-blue', bg: 'bg-morandi-blueLight/50' },
+      baby: { title: '🧸 兩歲幼兒隨身（Freya）', color: 'text-morandi-clay', bg: 'bg-morandi-clayLight/50' },
+      clothes: { title: '🧥 衣物與露營保暖', color: 'text-morandi-sageDark', bg: 'bg-morandi-sageLight/50' },
+      tech: { title: '🔌 車用與電子設備', color: 'text-amber-800', bg: 'bg-morandi-latteLight/60' }
+    };
+
+    const EXPENSE_CAT_META = {
+      transport: { label: '交通租車', color: '#8397A5', bg: 'bg-morandi-blueLight', text: 'text-morandi-blue' },
+      hotel: { label: '住宿露營', color: '#7A8B7C', bg: 'bg-morandi-sageLight', text: 'text-morandi-sageDark' },
+      food: { label: '餐飲美食', color: '#C99E8C', bg: 'bg-morandi-clayLight', text: 'text-morandi-clay' },
+      shopping: { label: '門票購物', color: '#C8B29E', bg: 'bg-morandi-latteLight', text: 'text-amber-800' }
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.trips) && parsed.trips.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取本地儲存資料失敗，使用預設資料', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('儲存資料失敗', e);
+      }
+    }
+
+    function getActiveTrip() {
+      return appState.trips.find(t => t.id === appState.activeTripId) || appState.trips[0];
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-morandi-ink/95 text-white text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-float flex items-center justify-center gap-2 animate-fade-in';
+      toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-morandi-sageLight shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. 頂部旅程切換器與 Hero Banner 渲染
+    // =========================================================================
+    function renderTripSwitcher() {
+      const bar = document.getElementById('trip-switcher-bar');
+      bar.innerHTML = appState.trips.map(trip => {
+        const isActive = trip.id === appState.activeTripId;
+        return `
+          <button onclick="selectTrip('${trip.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
+            isActive
+              ? 'bg-morandi-sage text-white shadow-2xs'
+              : 'bg-white text-morandi-muted hover:text-morandi-ink border border-morandi-border'
+          }">
+            <i data-lucide="map" class="w-3.5 h-3.5"></i>
+            <span>${escapeHtml(trip.shortName)}</span>
+          </button>
+        `;
+      }).join('') + `
+        <button onclick="openAddTripModal()" class="px-3 py-1.5 rounded-xl text-xs font-medium text-morandi-muted hover:text-morandi-ink hover:bg-white border border-dashed border-morandi-border transition-all shrink-0 flex items-center gap-1">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> 新增旅程
+        </button>
+      `;
+    }
+
+    function selectTrip(tripId) {
+      appState.activeTripId = tripId;
+      selectedDayNum = 1;
+      saveAppState();
+      renderAll();
+    }
+
+    function renderHeroSection() {
+      const trip = getActiveTrip();
+      document.getElementById('hero-badge').textContent = trip.badge || `${trip.days.length}天${Math.max(1, trip.days.length - 1)}夜 · 家族旅行`;
+      document.getElementById('hero-dates').innerHTML = `<i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${escapeHtml(trip.dateDisplay || `${trip.startDate} – ${trip.endDate}`)}`;
+      document.getElementById('hero-title').textContent = trip.fullTitle;
+      document.getElementById('hero-weather').textContent = trip.weatherNote || '祝全家人旅途平安愉快！';
+      document.getElementById('hero-flight-brief').textContent = trip.flightBrief || '快樂出發・平安回家';
+
+      const membersEl = document.getElementById('hero-members');
+      membersEl.innerHTML = (trip.members || []).map(m => `
+        <span class="px-2.5 py-1 rounded-xl bg-morandi-sand/80 text-morandi-ink text-xs font-medium flex items-center gap-1">
+          <i data-lucide="user" class="w-3 h-3 text-morandi-sageDark"></i> ${escapeHtml(m)}
+        </span>
+      `).join('');
+
+      startCountdown(trip.startDate);
+    }
+
+    function startCountdown(startDateStr) {
+      if (countdownTimer) clearInterval(countdownTimer);
+      function updateTimer() {
+        const target = new Date(`${startDateStr}T12:30:00`).getTime();
+        const now = Date.now();
+        const diff = target - now;
+        if (isNaN(target) || diff <= 0) {
+          document.getElementById('cd-days').textContent = '0';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+        document.getElementById('cd-days').textContent = String(days);
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      updateTimer();
+      countdownTimer = setInterval(updateTimer, 1000);
+    }
+
+    // =========================================================================
+    // 4. 分頁切換與每日行程表渲染
+    // =========================================================================
+    function switchMainTab(tabName) {
+      currentMainTab = tabName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`view-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = `nav-tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition-all flex items-center gap-1.5 ${
+          isTarget ? 'bg-white text-morandi-sageDark shadow-2xs' : 'text-morandi-muted hover:text-morandi-ink'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = `mobile-nav-btn flex flex-col items-center gap-0.5 py-1 px-3 rounded-xl text-xs font-medium transition-colors ${
+          isTarget ? 'text-morandi-sageDark bg-morandi-sageLight/60' : 'text-morandi-muted'
+        }`;
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleShowAllDays() {
+      showAllDays = !showAllDays;
+      const btn = document.getElementById('btn-show-all-days');
+      btn.innerHTML = showAllDays
+        ? `<i data-lucide="calendar-check" class="w-4 h-4 text-morandi-sageDark"></i> <span>切換單日檢視</span>`
+        : `<i data-lucide="list-tree" class="w-4 h-4 text-morandi-blue"></i> <span>展開全五天總覽</span>`;
+      renderItinerary();
+    }
+
+    function selectDay(dayNum) {
+      selectedDayNum = dayNum;
+      showAllDays = false;
+      const btn = document.getElementById('btn-show-all-days');
+      btn.innerHTML = `<i data-lucide="list-tree" class="w-4 h-4 text-morandi-blue"></i> <span>展開全五天總覽</span>`;
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const trip = getActiveTrip();
+      const pillsContainer = document.getElementById('day-pills-container');
+
+      pillsContainer.innerHTML = trip.days.map(d => {
+        const isSelected = !showAllDays && d.dayNum === selectedDayNum;
+        return `
+          <button onclick="selectDay(${d.dayNum})" class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition-all shrink-0 flex items-center gap-1.5 ${
+            isSelected
+              ? 'bg-morandi-ink text-white shadow-sm'
+              : 'bg-white text-morandi-muted hover:text-morandi-ink border border-morandi-border'
+          }">
+            <span>Day ${d.dayNum}</span>
+            <span class="text-[11px] opacity-80">${escapeHtml(d.date.split(' ')[0].slice(5))}</span>
+          </button>
+        `;
+      }).join('');
+
+      const daysToRender = showAllDays ? trip.days : trip.days.filter(d => d.dayNum === selectedDayNum);
+      const wrapper = document.getElementById('itinerary-content-wrapper');
+
+      wrapper.innerHTML = daysToRender.map(day => {
+        const sortedItems = [...day.items].sort((a, b) => a.time.localeCompare(b.time));
+        return `
+          <div class="print-day-block bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-morandi-border space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-morandi-border/70">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-morandi-sage text-white text-xs font-bold">Day ${day.dayNum}</span>
+                  <span class="text-xs font-semibold text-morandi-muted">${escapeHtml(day.date)}</span>
+                </div>
+                <h3 class="font-serif text-base sm:text-lg font-bold text-morandi-ink mt-1">${escapeHtml(day.theme)}</h3>
+              </div>
+              <button onclick="openItemModal(null, ${day.dayNum})" class="no-print px-3 py-1.5 rounded-xl bg-morandi-cream hover:bg-morandi-sand text-morandi-ink border border-morandi-border text-xs font-medium flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 加至此日
+              </button>
+            </div>
+
+            <div class="relative pl-6 sm:pl-8 space-y-4 before:content-[''] before:absolute before:left-2.5 sm:before:left-3.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-morandi-border">
+              ${sortedItems.map(item => {
+                const meta = CATEGORY_META[item.category] || CATEGORY_META.spot;
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery || item.title)}`;
+                return `
+                  <div class="relative group rounded-2xl p-3.5 sm:p-4 transition-all border ${
+                    item.completed ? 'bg-morandi-cream/60 border-morandi-border/60 opacity-75' : 'bg-morandi-cream/40 hover:bg-white border-morandi-border/80 hover:shadow-soft'
+                  }">
+                    <span class="absolute -left-[21px] sm:-left-[25px] top-5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-2xs ${meta.dotColor}"></span>
+
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                      <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                          <span class="text-sm font-bold text-morandi-ink font-mono">${escapeHtml(item.time)}</span>
+                          ${item.duration ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white border border-morandi-border text-morandi-muted">${escapeHtml(item.duration)}</span>` : ''}
+                          <span class="text-[11px] px-2.5 py-0.5 rounded-full font-medium ${meta.badgeBg} ${meta.badgeText} inline-flex items-center gap-1">
+                            <i data-lucide="${meta.icon}" class="w-3 h-3"></i> ${meta.label}
+                          </span>
+                        </div>
+
+                        <h4 class="text-sm sm:text-base font-bold text-morandi-ink ${item.completed ? 'line-through text-morandi-muted' : ''}">
+                          ${escapeHtml(item.title)}
+                        </h4>
+
+                        ${item.note ? `
+                          <p class="text-xs sm:text-sm text-morandi-muted leading-relaxed bg-white/80 rounded-xl p-2.5 border border-morandi-border/50">
+                            ${escapeHtml(item.note)}
+                          </p>
+                        ` : ''}
+                      </div>
+
+                      <div class="no-print flex items-center gap-1.5 shrink-0 pt-1 sm:pt-0">
+                        <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" title="在 Google Maps 開啟導航" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-morandi-blueLight text-morandi-blue border border-morandi-border text-xs font-medium flex items-center gap-1 transition-colors">
+                          <i data-lucide="navigation" class="w-3.5 h-3.5"></i> 導航
+                        </a>
+                        <button onclick="toggleItemCompleted(${day.dayNum}, '${item.id}')" title="標記完成" class="p-1.5 rounded-xl border border-morandi-border transition-colors ${
+                          item.completed ? 'bg-morandi-sage text-white border-morandi-sage' : 'bg-white text-morandi-muted hover:text-morandi-sageDark'
+                        }">
+                          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="openItemModal('${item.id}', ${day.dayNum})" title="編輯行程" class="p-1.5 rounded-xl bg-white border border-morandi-border text-morandi-muted hover:text-morandi-ink">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteItineraryItem(${day.dayNum}, '${item.id}')" title="刪除行程" class="p-1.5 rounded-xl bg-white border border-morandi-border text-morandi-muted hover:text-morandi-clay">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleItemCompleted(dayNum, itemId) {
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.dayNum === dayNum);
+      if (!day) return;
+      const item = day.items.find(i => i.id === itemId);
+      if (item) {
+        item.completed = !item.completed;
+        saveAppState();
+        renderItinerary();
+      }
+    }
+
+    function deleteItineraryItem(dayNum, itemId) {
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.dayNum === dayNum);
+      if (!day) return;
+      day.items = day.items.filter(i => i.id !== itemId);
+      saveAppState();
+      renderItinerary();
+      showToast('已移除該筆行程項目');
+    }
+
+    function openItemModal(itemId = null, dayNum = selectedDayNum) {
+      const trip = getActiveTrip();
+      const day = trip.days.find(d => d.dayNum === dayNum) || trip.days[0];
+      document.getElementById('edit-item-day').value = day.dayNum;
+
+      if (itemId) {
+        const item = day.items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('item-modal-title').textContent = `編輯 Day ${day.dayNum} 行程`;
+        document.getElementById('edit-item-id').value = item.id;
+        document.getElementById('item-time').value = item.time;
+        document.getElementById('item-duration').value = item.duration || '';
+        document.getElementById('item-category').value = item.category || 'spot';
+        document.getElementById('item-title').value = item.title;
+        document.getElementById('item-map-query').value = item.mapQuery || '';
+        document.getElementById('item-note').value = item.note || '';
+      } else {
+        document.getElementById('item-modal-title').textContent = `新增 Day ${day.dayNum} 行程`;
+        document.getElementById('edit-item-id').value = '';
+        document.getElementById('item-time').value = '10:00';
+        document.getElementById('item-duration').value = '停留 01時00分';
+        document.getElementById('item-category').value = 'spot';
+        document.getElementById('item-title').value = '';
+        document.getElementById('item-map-query').value = '';
+        document.getElementById('item-note').value = '';
+      }
+
+      const modal = document.getElementById('item-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveItineraryItem(e) {
+      e.preventDefault();
+      const trip = getActiveTrip();
+      const dayNum = Number(document.getElementById('edit-item-day').value);
+      const itemId = document.getElementById('edit-item-id').value;
+      const day = trip.days.find(d => d.dayNum === dayNum);
+      if (!day) return;
+
+      const payload = {
+        id: itemId || `item-${Date.now()}`,
+        time: document.getElementById('item-time').value,
+        duration: document.getElementById('item-duration').value.trim(),
+        category: document.getElementById('item-category').value,
+        title: document.getElementById('item-title').value.trim(),
+        mapQuery: document.getElementById('item-map-query').value.trim(),
+        note: document.getElementById('item-note').value.trim(),
+        completed: false
+      };
+
+      if (itemId) {
+        const idx = day.items.findIndex(i => i.id === itemId);
+        if (idx !== -1) {
+          payload.completed = day.items[idx].completed;
+          day.items[idx] = payload;
+        }
+        showToast('行程已更新');
+      } else {
+        day.items.push(payload);
+        showToast('已新增行程項目');
+      }
+
+      saveAppState();
+      closeModal('item-modal');
+      renderItinerary();
+    }
+
+    // =========================================================================
+    // 5. 住宿＆交通資訊卡渲染
+    // =========================================================================
+    function renderBookings() {
+      const trip = getActiveTrip();
+      const hotels = (trip.bookings || []).filter(b => b.type === 'hotel');
+      const transports = (trip.bookings || []).filter(b => b.type !== 'hotel');
+
+      document.getElementById('hotels-grid').innerHTML = hotels.map(b => renderBookingCardHTML(b)).join('');
+      document.getElementById('transport-grid').innerHTML = transports.map(b => renderBookingCardHTML(b)).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderBookingCardHTML(b) {
+      const iconMap = {
+        hotel: { icon: 'bed-double', bg: 'bg-morandi-sageLight', text: 'text-morandi-sageDark', label: '精選住宿' },
+        car: { icon: 'car-front', bg: 'bg-morandi-blueLight', text: 'text-morandi-blue', label: '自駕租車' },
+        flight: { icon: 'plane', bg: 'bg-morandi-clayLight', text: 'text-morandi-clay', label: '直飛航班' },
+        transit: { icon: 'train-front', bg: 'bg-morandi-latteLight', text: 'text-amber-800', label: '市區交通' }
+      };
+      const meta = iconMap[b.type] || iconMap.hotel;
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.copyText || b.title)}`;
+
+      return `
+        <div class="bg-white rounded-3xl p-5 shadow-soft border border-morandi-border flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${meta.bg} ${meta.text} inline-flex items-center gap-1">
+                <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i> ${meta.label}
+              </span>
+              <button onclick="deleteBookingCard('${b.id}')" title="刪除此卡片" class="no-print text-morandi-muted hover:text-morandi-clay p-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <h4 class="font-serif text-base font-bold text-morandi-ink leading-snug">${escapeHtml(b.title)}</h4>
+            <p class="text-xs font-semibold text-morandi-sageDark">${escapeHtml(b.subtitle)}</p>
+            ${b.location ? `
+              <p class="text-xs text-morandi-muted flex items-start gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0 mt-0.5 text-morandi-blue"></i>
+                <span>${escapeHtml(b.location)}</span>
+              </p>
+            ` : ''}
+            <p class="text-xs text-morandi-ink/85 leading-relaxed bg-morandi-cream rounded-2xl p-3 border border-morandi-border/60">
+              ${escapeHtml(b.details)}
+            </p>
+          </div>
+
+          <div class="no-print flex items-center gap-2 pt-1">
+            <button onclick="copyTextToClipboard('${escapeHtml(b.copyText || b.title)}')" class="flex-1 py-2 px-3 rounded-xl bg-morandi-sand hover:bg-morandi-border/60 text-morandi-ink text-xs font-medium flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> 一鍵複製
+            </button>
+            <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-morandi-blueLight hover:opacity-90 text-morandi-blue text-xs font-medium flex items-center justify-center gap-1 transition-opacity">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> 地圖
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`已複製：${text}`)).catch(() => showToast(`已複製：${text}`));
+      } else {
+        showToast(`已複製：${text}`);
+      }
+    }
+
+    function openBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveBookingCard(e) {
+      e.preventDefault();
+      const trip = getActiveTrip();
+      trip.bookings.push({
+        id: `bk-${Date.now()}`,
+        type: document.getElementById('booking-type').value,
+        title: document.getElementById('booking-title').value.trim(),
+        subtitle: document.getElementById('booking-subtitle').value.trim(),
+        location: document.getElementById('booking-location').value.trim(),
+        details: document.getElementById('booking-details').value.trim(),
+        copyText: document.getElementById('booking-copytext').value.trim()
+      });
+      saveAppState();
+      closeModal('booking-modal');
+      e.target.reset();
+      renderBookings();
+      showToast('已新增住宿／交通資訊卡');
+    }
+
+    function deleteBookingCard(id) {
+      const trip = getActiveTrip();
+      trip.bookings = trip.bookings.filter(b => b.id !== id);
+      saveAppState();
+      renderBookings();
+      showToast('已移除該資訊卡');
+    }
+
+    // =========================================================================
+    // 6. 智慧打包清單渲染
+    // =========================================================================
+    function renderPacking() {
+      const trip = getActiveTrip();
+      const list = trip.packing || [];
+      const total = list.length;
+      const done = list.filter(i => i.checked).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('packing-percent').textContent = `${pct}%`;
+      document.getElementById('packing-stats').textContent = `已準備 ${done} / ${total} 件物品`;
+      document.getElementById('packing-progress-bar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('packing-categories-grid');
+      grid.innerHTML = Object.keys(PACKING_CAT_META).map(catKey => {
+        const meta = PACKING_CAT_META[catKey];
+        const items = list.filter(i => i.category === catKey);
+        return `
+          <div class="bg-white rounded-3xl p-5 shadow-soft border border-morandi-border space-y-3">
+            <div class="flex items-center justify-between px-3 py-2 rounded-2xl ${meta.bg}">
+              <h4 class="text-sm font-bold ${meta.color}">${meta.title}</h4>
+              <span class="text-xs font-semibold ${meta.color}">${items.filter(i => i.checked).length}/${items.length}</span>
+            </div>
+            <div class="space-y-2">
+              ${items.map(item => `
+                <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-morandi-cream transition-colors">
+                  <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackingItem('${item.id}')" class="w-4 h-4 rounded accent-morandi-sage cursor-pointer" />
+                    <span class="text-xs sm:text-sm ${item.checked ? 'line-through text-morandi-muted' : 'text-morandi-ink'}">${escapeHtml(item.name)}</span>
+                  </label>
+                  <button onclick="deletePackingItem('${item.id}')" class="no-print text-morandi-muted hover:text-morandi-clay p-1">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function togglePackingItem(id) {
+      const trip = getActiveTrip();
+      const item = trip.packing.find(i => i.id === id);
+      if (item) {
+        item.checked = !item.checked;
+        saveAppState();
+        renderPacking();
+      }
+    }
+
+    function handleAddPackingItem(e) {
+      e.preventDefault();
+      const trip = getActiveTrip();
+      const cat = document.getElementById('new-packing-category').value;
+      const nameInput = document.getElementById('new-packing-name');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      trip.packing.push({
+        id: `pk-${Date.now()}`,
+        category: cat,
+        name,
+        checked: false
+      });
+      nameInput.value = '';
+      saveAppState();
+      renderPacking();
+      showToast('已加入打包清單');
+    }
+
+    function deletePackingItem(id) {
+      const trip = getActiveTrip();
+      trip.packing = trip.packing.filter(i => i.id !== id);
+      saveAppState();
+      renderPacking();
+    }
+
+    // =========================================================================
+    // 7. 旅費記帳本與圓餅圖渲染
+    // =========================================================================
+    function renderExpenses() {
+      const trip = getActiveTrip();
+      const rate = Number(appState.exchangeRate) || 0.215;
+      document.getElementById('exchange-rate-input').value = rate;
+
+      const expenses = trip.expenses || [];
+      let totalTwd = 0;
+      let totalJpyOnly = 0;
+      const catTotals = { transport: 0, hotel: 0, food: 0, shopping: 0 };
+
+      expenses.forEach(ex => {
+        const twdVal = ex.currency === 'JPY' ? ex.amount * rate : ex.amount;
+        if (ex.currency === 'JPY') totalJpyOnly += ex.amount;
+        totalTwd += twdVal;
+        if (catTotals[ex.category] !== undefined) {
+          catTotals[ex.category] += twdVal;
+        }
+      });
+
+      document.getElementById('total-twd-display').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
+      document.getElementById('total-jpy-display').textContent = `¥ ${Math.round(totalJpyOnly).toLocaleString()}`;
+      document.getElementById('per-adult-display').textContent = `NT$ ${Math.round(totalTwd / 5).toLocaleString()}`;
+
+      // 渲染分類進度條與 SVG 圓餅圖
+      const svg = document.getElementById('expense-donut-svg');
+      let svgHtml = `<circle cx="18" cy="18" r="15.9155" fill="transparent" stroke="#EBE6DC" stroke-width="3.8"></circle>`;
+      let cumulativePct = 0;
+
+      const barsHtml = Object.keys(EXPENSE_CAT_META).map(catKey => {
+        const meta = EXPENSE_CAT_META[catKey];
+        const val = catTotals[catKey] || 0;
+        const pct = totalTwd > 0 ? (val / totalTwd) * 100 : 0;
+
+        if (pct > 0) {
+          svgHtml += `<circle class="donut-segment" cx="18" cy="18" r="15.9155" fill="transparent" stroke="${meta.color}" stroke-width="3.8" stroke-dasharray="${pct} ${100 - pct}" stroke-dashoffset="${-cumulativePct}"></circle>`;
+          cumulativePct += pct;
+        }
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium text-morandi-ink flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${meta.color}"></span>
+                ${meta.label}
+              </span>
+              <span class="text-morandi-muted">NT$ ${Math.round(val).toLocaleString()} (${Math.round(pct)}%)</span>
+            </div>
+            <div class="w-full h-2 bg-morandi-sand rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${pct}%; background-color: ${meta.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      svg.innerHTML = svgHtml;
+      document.getElementById('expense-category-bars').innerHTML = barsHtml;
+
+      const listEl = document.getElementById('expense-list');
+      if (expenses.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-morandi-muted py-6 text-center">目前還沒有旅費紀錄，從右上方新增第一筆支出吧！</p>`;
+      } else {
+        listEl.innerHTML = expenses.map(ex => {
+          const meta = EXPENSE_CAT_META[ex.category] || EXPENSE_CAT_META.food;
+          const twdEquiv = ex.currency === 'JPY' ? Math.round(ex.amount * rate) : Math.round(ex.amount);
+          return `
+            <div class="py-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-semibold ${meta.bg} ${meta.text} shrink-0">${meta.label}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold text-morandi-ink truncate">${escapeHtml(ex.title)}</p>
+                  <p class="text-[11px] text-morandi-muted">付款人：${escapeHtml(ex.payer)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="text-right">
+                  <p class="text-sm font-bold text-morandi-ink">${ex.currency === 'JPY' ? '¥' : 'NT$'} ${Number(ex.amount).toLocaleString()}</p>
+                  ${ex.currency === 'JPY' ? `<p class="text-[11px] text-morandi-muted">≈ NT$ ${twdEquiv.toLocaleString()}</p>` : ''}
+                </div>
+                <button onclick="deleteExpense('${ex.id}')" class="no-print text-morandi-muted hover:text-morandi-clay p-1">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateExchangeRate(val) {
+      const parsed = parseFloat(val);
+      if (!isNaN(parsed) && parsed > 0) {
+        appState.exchangeRate = parsed;
+        saveAppState();
+        renderExpenses();
+        showToast(`已更新匯率為 1 JPY = ${parsed} TWD`);
+      }
+    }
+
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const trip = getActiveTrip();
+      trip.expenses.unshift({
+        id: `ex-${Date.now()}`,
+        title: document.getElementById('exp-title').value.trim(),
+        category: document.getElementById('exp-category').value,
+        payer: document.getElementById('exp-payer').value,
+        currency: document.getElementById('exp-currency').value,
+        amount: parseFloat(document.getElementById('exp-amount').value)
+      });
+      saveAppState();
+      e.target.reset();
+      renderExpenses();
+      showToast('已儲存旅費紀錄');
+    }
+
+    function deleteExpense(id) {
+      const trip = getActiveTrip();
+      trip.expenses = trip.expenses.filter(ex => ex.id !== id);
+      saveAppState();
+      renderExpenses();
+      showToast('已刪除該筆花費');
+    }
+
+    function clearAllExpenses() {
+      const trip = getActiveTrip();
+      trip.expenses = [];
+      saveAppState();
+      renderExpenses();
+      showToast('已清空旅費明細');
+    }
+
+    // =========================================================================
+    // 8. 旅程資訊編輯、列印與 Modal 控制
+    // =========================================================================
+    function openEditTripModal() {
+      const trip = getActiveTrip();
+      document.getElementById('trip-modal-title').textContent = '編輯旅程資訊';
+      document.getElementById('trip-form-mode').value = 'edit';
+      document.getElementById('trip-short-name').value = trip.shortName;
+      document.getElementById('trip-full-title').value = trip.fullTitle;
+      document.getElementById('trip-start-date').value = trip.startDate;
+      document.getElementById('trip-end-date').value = trip.endDate;
+      document.getElementById('trip-members-input').value = (trip.members || []).join('、');
+      document.getElementById('trip-weather-input').value = trip.weatherNote || '';
+
+      const modal = document.getElementById('trip-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddTripModal() {
+      document.getElementById('trip-modal-title').textContent = '建立新家族旅程';
+      document.getElementById('trip-form-mode').value = 'add';
+      document.getElementById('trip-short-name').value = '';
+      document.getElementById('trip-full-title').value = '';
+      document.getElementById('trip-start-date').value = '2027-06-01';
+      document.getElementById('trip-end-date').value = '2027-06-05';
+      document.getElementById('trip-members-input').value = '品絜、瑋哥、Freya（2歲）、村哥、青姊、超哥';
+      document.getElementById('trip-weather-input').value = '全家人快樂出遊，記得多拍合照！';
+
+      const modal = document.getElementById('trip-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveTripMeta(e) {
+      e.preventDefault();
+      const mode = document.getElementById('trip-form-mode').value;
+      const shortName = document.getElementById('trip-short-name').value.trim();
+      const fullTitle = document.getElementById('trip-full-title').value.trim();
+      const startDate = document.getElementById('trip-start-date').value;
+      const endDate = document.getElementById('trip-end-date').value;
+      const members = document.getElementById('trip-members-input').value
+        .split(/[、,，]/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const weatherNote = document.getElementById('trip-weather-input').value.trim();
+
+      if (mode === 'edit') {
+        const trip = getActiveTrip();
+        trip.shortName = shortName;
+        trip.fullTitle = fullTitle;
+        trip.startDate = startDate;
+        trip.endDate = endDate;
+        trip.dateDisplay = `${startDate.replace(/-/g, '/')} – ${endDate.replace(/-/g, '/')}`;
+        trip.members = members;
+        trip.weatherNote = weatherNote;
+        showToast('旅程資訊已更新');
+      } else {
+        const newId = `trip-${Date.now()}`;
+        appState.trips.push({
+          id: newId,
+          shortName,
+          fullTitle,
+          badge: '家族新旅程',
+          startDate,
+          endDate,
+          dateDisplay: `${startDate.replace(/-/g, '/')} – ${endDate.replace(/-/g, '/')}`,
+          flightBrief: '快樂出發・平安回家',
+          members,
+          weatherNote,
+          days: [
+            { dayNum: 1, date: startDate.replace(/-/g, '/'), theme: '快樂出發第一天', items: [] }
+          ],
+          bookings: [],
+          packing: JSON.parse(JSON.stringify(DEFAULT_DATA.trips[0].packing)),
+          expenses: []
+        });
+        appState.activeTripId = newId;
+        selectedDayNum = 1;
+        showToast('已建立新家族旅程');
+      }
+
+      saveAppState();
+      closeModal('trip-modal');
+      renderAll();
+    }
+
+    function printTravelHandbook() {
+      showAllDays = true;
+      renderItinerary();
+      setTimeout(() => window.print(), 150);
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function confirmResetData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      selectedDayNum = 1;
+      showAllDays = false;
+      saveAppState();
+      closeModal('reset-modal');
+      renderAll();
+      showToast('已恢復為預設《2027熊本-由布院》完整行程');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function renderAll() {
+      renderTripSwitcher();
+      renderHeroSection();
+      renderItinerary();
+      renderBookings();
+      renderPacking();
+      renderExpenses();
+      switchMainTab(currentMainTab);
+    }
+
+    // 頁面載入完成後初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
