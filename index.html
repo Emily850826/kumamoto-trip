@@ -359,7 +359,7 @@
 
           <div class="bg-morandi-sand/70 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-morandi-ink">
             <span>日幣支出累計：<strong id="total-jpy-display">¥ 0</strong></span>
-            <span>平均每位大人分攤（不含兩歲幼兒）：<strong id="per-adult-display" class="text-morandi-sageDark">NT$ 0</strong></span>
+            <span>依各筆人數拆算之單人累計分攤：<strong id="per-adult-display" class="text-morandi-sageDark">NT$ 0</strong></span>
           </div>
         </div>
 
@@ -400,14 +400,56 @@
             <div class="grid grid-cols-3 gap-2">
               <div>
                 <label class="block text-xs font-medium text-morandi-muted mb-1">幣別</label>
-                <select id="exp-currency" class="w-full px-2.5 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage">
+                <select id="exp-currency" onchange="updateSplitPreview()" class="w-full px-2.5 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage">
                   <option value="JPY">JPY ¥</option>
                   <option value="TWD">TWD $</option>
                 </select>
               </div>
               <div class="col-span-2">
                 <label class="block text-xs font-medium text-morandi-muted mb-1">金額</label>
-                <input type="number" id="exp-amount" min="1" step="any" placeholder="0" required class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage" />
+                <input type="number" id="exp-amount" min="1" step="any" placeholder="0" required oninput="updateSplitPreview()" class="w-full px-3 py-2 rounded-xl bg-morandi-cream border border-morandi-border text-sm focus:outline-none focus:border-morandi-sage" />
+              </div>
+            </div>
+
+            <!-- 平分人數與參與分攤成員設定 -->
+            <div class="p-3 rounded-2xl bg-morandi-cream/90 border border-morandi-border/80 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="exp-split-count" class="text-xs font-semibold text-morandi-ink flex items-center gap-1">
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-morandi-sageDark"></i> 平分人數
+                </label>
+                <select id="exp-split-count" onchange="handleSplitCountChange(this.value)" class="px-2.5 py-1 rounded-xl bg-white border border-morandi-border text-xs font-semibold text-morandi-ink focus:outline-none focus:border-morandi-sage">
+                  <option value="5" selected>5 人平分（全體大人）</option>
+                  <option value="4">4 人平分</option>
+                  <option value="3">3 人平分</option>
+                  <option value="2">2 人平分</option>
+                  <option value="1">1 人獨享（不分攤）</option>
+                  <option value="6">6 人平分（含幼兒）</option>
+                </select>
+              </div>
+
+              <!-- 可勾選參與分攤成員（自動連動平分人數） -->
+              <div class="flex flex-wrap gap-1.5" id="exp-split-members-box">
+                <label class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-morandi-border text-[11px] font-medium text-morandi-ink select-none">
+                  <input type="checkbox" value="品絜" checked onchange="handleSplitMemberCheckbox()" class="exp-member-cb accent-morandi-sage rounded" /> 品絜
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-morandi-border text-[11px] font-medium text-morandi-ink select-none">
+                  <input type="checkbox" value="瑋哥" checked onchange="handleSplitMemberCheckbox()" class="exp-member-cb accent-morandi-sage rounded" /> 瑋哥
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-morandi-border text-[11px] font-medium text-morandi-ink select-none">
+                  <input type="checkbox" value="村哥" checked onchange="handleSplitMemberCheckbox()" class="exp-member-cb accent-morandi-sage rounded" /> 村哥
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-morandi-border text-[11px] font-medium text-morandi-ink select-none">
+                  <input type="checkbox" value="青姊" checked onchange="handleSplitMemberCheckbox()" class="exp-member-cb accent-morandi-sage rounded" /> 青姊
+                </label>
+                <label class="cursor-pointer inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white border border-morandi-border text-[11px] font-medium text-morandi-ink select-none">
+                  <input type="checkbox" value="超哥" checked onchange="handleSplitMemberCheckbox()" class="exp-member-cb accent-morandi-sage rounded" /> 超哥
+                </label>
+              </div>
+
+              <!-- 即時每人分攤試算提示 -->
+              <div class="pt-1.5 border-t border-morandi-border/60 flex items-center justify-between text-[11px]">
+                <span class="text-morandi-muted">即時試算每份金額：</span>
+                <span id="exp-split-preview" class="font-bold text-morandi-sageDark">¥ 0 / 人（約 NT$ 0）</span>
               </div>
             </div>
 
@@ -625,9 +667,9 @@
 
   <script>
     // =========================================================================
-    // 1. 預設資料結構 (更新 Storage Key 為 v10 載入 A 列車事前受付與 1 號車廂劃位攻略)
+    // 1. 預設資料結構 (更新 Storage Key 為 v13 採用寄放OMO5飯店大廳＋預約機場接送專車)
     // =========================================================================
-    const STORAGE_KEY = 'travel_handbook_2027_kumamoto_v10';
+    const STORAGE_KEY = 'travel_handbook_2027_kumamoto_v13';
 
     const DEFAULT_DATA = {
       activeTripId: 'trip-kumamoto-2027',
@@ -643,51 +685,51 @@
           dateDisplay: '2027/03/23 (二) – 03/27 (六) 21:05 返抵台中',
           flightBrief: '星宇 JX316 台中→熊本 / JX317 19:15→21:05',
           members: ['品絜', '瑋哥', 'Freya（2歲）', '村哥', '青姊', '超哥'],
-          weatherNote: '3月下旬九州氣溫約 8°C–18°C，阿蘇山區與由布院早晚偏涼（約 5°C–10°C），建議採洋蔥式穿搭並為長輩與 Freya 準備防風外套與帽子。',
+          weatherNote: '3月下旬九州氣溫約 8°C–18°C，櫻花初綻且日夜溫差大。阿蘇草千里與由布院早晚風涼，建議長輩與 2 歲 Freya 採「洋蔥式穿搭」並備好防風外套與保濕乳液。',
           days: [
             {
               dayNum: 1,
               date: '2027/03/23 (週二)',
-              theme: '星宇直飛出發・熊本機場直接取車入住大津町',
+              theme: '星宇 JX316 台中直飛熊本・機場取車・入住大津町',
               items: [
                 {
-                  id: 'km-d1-0',
+                  id: 'km-d1-1',
                   time: '12:30',
-                  duration: '停留 03時15分',
+                  duration: '報到＆飛行',
                   category: 'drive',
                   title: '星宇航空 JX316｜臺中國際機場 (RMQ) 出發',
                   mapQuery: '臺中國際機場',
-                  note: '建議抓起飛前 2 小時抵達台中機場辦理報到與行李託運（實際起飛時間依航空公司最新時刻表為準）。帶長輩與兩歲幼兒 Freya 可善用優先登機服務，並確認嬰兒推車機邊託運！',
+                  note: '建議起飛前 2 小時抵達台中機場辦理報到（約 14:40–15:00 起飛，視夏季班表微調），善用長輩與兩歲幼兒優先登機，嬰兒推車可申請機邊託運。',
                   completed: false
                 },
                 {
-                  id: 'km-d1-1',
+                  id: 'km-d1-2',
                   time: '18:15',
                   duration: '停留 00時45分',
                   category: 'drive',
                   title: '阿蘇熊本機場 (KMJ) 抵達＆入境',
                   mapQuery: '阿蘇くまもと空港',
-                  note: '領取行李與嬰兒推車後，搭乘免費接駁車前往租車中心（營業至 20:00，建議事先登錄班機號碼）。',
-                  completed: false
-                },
-                {
-                  id: 'km-d1-2',
-                  time: '19:00',
-                  duration: '停留 00時40分',
-                  category: 'drive',
-                  title: '豐田租車 熊本機場店 (TOYOTA Rent a Car Kumamoto Airport)',
-                  mapQuery: 'トヨタレンタカー 熊本空港店',
-                  note: '辦理取車手續、確認兒童安全座椅安裝、ETC 卡租借與行前車況檢查（記得備妥台灣駕照正本、日文譯本與護照）。',
+                  note: '18:15 準時落地！完成入境通關與領取大件行李、嬰兒推車後，依指標前往租車櫃台搭乘免費接駁車前往租車中心。',
                   completed: false
                 },
                 {
                   id: 'km-d1-3',
+                  time: '19:00',
+                  duration: '停留 00時35分',
+                  category: 'drive',
+                  title: '豐田租車 熊本機場店 (TOYOTA Rent a Car)',
+                  mapQuery: 'トヨタレンタカー 熊本空港店',
+                  note: '機場店營業至 20:00，預訂時務必先登錄去程班號（星宇 JX316）！備妥台灣駕照正本、駕照日文譯本與護照，確認 5 大 1 小車型行李空間、幼兒安全座椅安裝、ETC 卡與車況外觀。',
+                  completed: false
+                },
+                {
+                  id: 'km-d1-4',
                   time: '19:50',
                   duration: '停留 01時00分',
                   category: 'hotel',
                   title: '大津町熊本STATION ONE',
-                  mapQuery: 'ホテルルートイン阿蘇くまもと空港駅前 大津町',
-                  note: '自駕約 10–12 分鐘抵達飯店辦理入住（設有停車場），周邊採買隔日早餐與水。',
+                  mapQuery: '肥後大津駅',
+                  note: '從租車中心自駕僅約 10–12 分鐘平坦市區道路即可抵達！辦理入住後可於周邊連鎖餐廳享用熱騰騰晚餐，並到超市或超商採買隔日早餐與飲用水。',
                   completed: false
                 }
               ]
@@ -869,80 +911,60 @@
             {
               dayNum: 4,
               date: '2027/03/26 (週五)',
-              theme: 'JR觀光列車「坐A列車去吧」・三角港海鮮午餐・熊本城',
+              theme: '熊本城天守閣・勝烈亭炸豬排・熊本熊廣場・下通美食購物',
               items: [
                 {
                   id: 'km-d4-1',
                   time: '09:30',
-                  duration: '停留 00時45分',
-                  category: 'drive',
-                  title: 'OMO5 熊本 出發前往 JR 熊本站',
-                  mapQuery: '熊本駅',
-                  note: '5 大 1 小建議直接請飯店櫃台幫忙叫兩台計程車前往 JR 熊本站（車程約 10 分鐘，免推嬰兒車上下路面電車最輕鬆），提早抵達站內買點心與拍照。',
+                  duration: '停留 01時45分',
+                  category: 'spot',
+                  title: '熊本城 天守閣',
+                  mapQuery: '熊本城',
+                  note: '早上光線最美、人潮較少！走空中特別參觀步道欣賞壯觀石垣，天守閣內設有電梯，推嬰兒車與長輩同行也能輕鬆登頂眺望熊本市景。',
                   completed: false
                 },
                 {
                   id: 'km-d4-2',
-                  time: '10:21',
-                  duration: '車程 01時09分',
-                  category: 'drive',
-                  title: '搭乘 JR 觀光列車「坐 A 列車去吧 1 號」（熊本 → 三角）',
-                  mapQuery: '熊本駅',
-                  note: '大人 ¥2,650／人、2 歲 Freya 免費不佔位！搶票攻略：2027/02/19（前一週）先上 JR 九州官網提交「事前受付」自動預約申請，2027/02/26 台灣時間 09:00 正式開賣確認！首選「1 號車廂」右側靠海「A、B 席」（離 A-TRAIN BAR 吧台、半圓沙發區與紀念章最近，一路賞有明海海景）。',
+                  time: '11:20',
+                  duration: '停留 00時45分',
+                  category: 'food',
+                  title: '櫻之馬場 城彩苑',
+                  mapQuery: '桜の馬場 城彩苑',
+                  note: '就在熊本城山腳下！江戶風情美食街散步拍照、買海膽可樂餅或熊本熊人形燒，設有哺乳室與無障礙洗手間。',
                   completed: false
                 },
                 {
                   id: 'km-d4-3',
-                  time: '11:30',
-                  duration: '停留 02時00分',
+                  time: '12:15',
+                  duration: '停留 01時15分',
                   category: 'food',
-                  title: '三角港＆海之金字塔散步 ＋ 三角港海景海鮮午餐',
-                  mapQuery: '三角港 海のピラミッド',
-                  note: '在三角港停留充裕的 2 小時！步行 2 分鐘先拍白色螺旋「海之金字塔」，接著到港邊海景餐廳（如漁師の館或物產館周邊）悠閒享用現撈海鮮丼與天草鯛魚料理。',
+                  title: '勝烈亭 新市街本店',
+                  mapQuery: '勝烈亭 新市街本店',
+                  note: '米其林推薦鹿兒島六白黑豚厚切炸豬排！白飯、高麗菜絲與味噌湯皆可續加，長輩與小孩都會非常喜歡。',
                   completed: false
                 },
                 {
                   id: 'km-d4-4',
-                  time: '13:31',
-                  duration: '車程 00時52分',
-                  category: 'drive',
-                  title: '搭乘 JR 三角線普通車 返回熊本站（14:23 抵達）',
-                  mapQuery: '三角駅',
-                  note: '回程搭乘一般 JR 三角線普通車（大人僅 ¥860、Freya 免費），吹冷氣慢悠悠看海景返回熊本站，再轉乘計程車或市電前往城彩苑。',
+                  time: '13:45',
+                  duration: '停留 01時45分',
+                  category: 'spot',
+                  title: '熊本熊廣場 (Kumamon Square) ＆ 上下通商店街散步',
+                  mapQuery: 'くまモンスクエア',
+                  note: '位於鶴屋百貨東館 1 樓（距離 OMO5 飯店步行 3 分鐘），下午可卡位觀賞 15:00 場次部長見面會唱跳表演並選購限定周邊！',
                   completed: false
                 },
                 {
                   id: 'km-d4-5',
-                  time: '14:40',
-                  duration: '停留 00時35分',
-                  category: 'food',
-                  title: '櫻之馬場 城彩苑 午茶散步',
-                  mapQuery: '桜の馬場 城彩苑',
-                  note: '就在熊本城山腳下！江戶風情美食街享用海膽可樂餅、熊本熊人形燒等特色小吃，設有哺乳室與無障礙洗手間。',
+                  time: '15:35',
+                  duration: '停留 01時35分',
+                  category: 'hotel',
+                  title: 'OMO5 熊本 by 星野集團（回房小憩午睡）',
+                  mapQuery: 'OMO5熊本 by 星野リゾート',
+                  note: '先回飯店放戰利品，讓村哥、青姊與 Freya 歇腳午睡充電，傍晚再輕裝下樓吃晚餐與逛街。',
                   completed: false
                 },
                 {
                   id: 'km-d4-6',
-                  time: '15:15',
-                  duration: '停留 01時15分',
-                  category: 'spot',
-                  title: '熊本城 天守閣',
-                  mapQuery: '熊本城',
-                  note: '走空中特別參觀步道欣賞壯觀石垣與天守閣！天守閣內設有電梯，推嬰兒車與長輩同行也能輕鬆登頂眺望熊本市景。',
-                  completed: false
-                },
-                {
-                  id: 'km-d4-7',
-                  time: '16:40',
-                  duration: '停留 00時35分',
-                  category: 'hotel',
-                  title: 'OMO5 熊本 by 星野集團（回房小憩）',
-                  mapQuery: 'OMO5熊本 by 星野リゾート',
-                  note: '先回房讓村哥、青姊與 Freya 歇腳、放戰利品並使用洗手間，傍晚再輕裝下樓吃晚餐。',
-                  completed: false
-                },
-                {
-                  id: 'km-d4-8',
                   time: '17:15',
                   duration: '停留 01時00分',
                   category: 'food',
@@ -952,13 +974,23 @@
                   completed: false
                 },
                 {
-                  id: 'km-d4-9',
+                  id: 'km-d4-7',
                   time: '18:20',
-                  duration: '停留 01時30分',
+                  duration: '停留 01時00分',
                   category: 'shop',
                   title: '熊本鶴屋百貨 ＆ Swiss Konditorei 洋菓子',
                   mapQuery: 'スイス コンディトライ 下通店',
                   note: '逛鶴屋百貨地下美食街買當季草莓與水果（留意百貨 19:00 營業結束），再到 Swiss 買招牌栗子蛋糕回 OMO5 頂樓「凹凸露台」邊賞熊本城夜景邊享用！',
+                  completed: false
+                },
+                {
+                  id: 'km-d4-8',
+                  time: '19:30',
+                  duration: '停留 01時15分',
+                  category: 'shop',
+                  title: '唐吉訶德 熊本下通店（藥妝零食總採買）',
+                  mapQuery: 'ドン・キホーテ 熊本下通店',
+                  note: '安排在第 4 天晚上採買藥妝與零食，回飯店就能從容打包裝進行李箱，第 5 天早上退房後直接拉去車站寄放！',
                   completed: false
                 }
               ]
@@ -966,74 +998,74 @@
             {
               dayNum: 5,
               date: '2027/03/27 (週六)',
-              theme: '熊本熊部長見面會・勝烈亭炸豬排・星宇 JX317 返抵台中',
+              theme: '週六保證行駛「坐A列車去吧」・三角港海鮮・回飯店領行李搭機場專車',
               items: [
                 {
                   id: 'km-d5-1',
-                  time: '10:00',
-                  duration: '停留 00時15分',
-                  category: 'hotel',
-                  title: 'OMO5 熊本 by 星野集團 退房＆寄放行李',
-                  mapQuery: 'OMO5熊本 by 星野リゾート',
-                  note: '辦理退房後將大件行李寄放在飯店櫃台，輕鬆步行 3 分鐘前往鶴屋百貨東館找熊本熊部長！',
+                  time: '09:15',
+                  duration: '停留 00時45分',
+                  category: 'drive',
+                  title: 'OMO5 熊本 退房寄放行李 → 搭計程車前往 JR 熊本站',
+                  mapQuery: '熊本駅',
+                  note: '5 大 1 小把大件行李免費寄放於 OMO5 飯店大廳櫃台，接著輕裝叫兩台計程車前往 JR 熊本站（車程約 10 分鐘，車資約 ¥1,200/台），省去車站找大型置物櫃的煩惱！',
                   completed: false
                 },
                 {
                   id: 'km-d5-2',
-                  time: '10:30',
-                  duration: '停留 01時15分',
-                  category: 'spot',
-                  title: '熊本熊廣場 (Kumamon Square)',
-                  mapQuery: 'くまモンスクエア',
-                  note: '就在飯店旁的鶴屋百貨東館 1 樓！週六通常有熱鬧的 11:00 部長見面會（出發前可再上官網確認時間），帶 Freya 近距離看熊本熊唱跳並採買限定周邊。',
+                  time: '10:21',
+                  duration: '車程 01時09分',
+                  category: 'drive',
+                  title: '搭乘 JR 觀光列車「坐 A 列車去吧 1 號」（週六保證行駛）',
+                  mapQuery: '熊本駅',
+                  note: '週六確定有發車！大人 ¥2,650／人、2 歲 Freya 免費不佔位。搶票攻略：2027/02/20（前一週）先上 JR 九州官網提交「事前受付」預約申請，2027/02/27 台灣時間 09:00 正式開賣確認！首選「1 號車廂」右側靠海「A、B 席」（離 A-TRAIN BAR 吧台、半圓沙發區與紀念章最近）。',
                   completed: false
                 },
                 {
                   id: 'km-d5-3',
-                  time: '12:00',
-                  duration: '停留 01時15分',
+                  time: '11:30',
+                  duration: '停留 02時00分',
                   category: 'food',
-                  title: '勝烈亭 新市街本店',
-                  mapQuery: '勝烈亭 新市街本店',
-                  note: '米其林推薦鹿兒島六白黑豚厚切炸豬排！看完部長表演剛好接著吃午餐，白飯、高麗菜絲與味噌湯皆可續加。',
+                  title: '三角港＆海之金字塔散步 ＋ 三角港海景海鮮午餐',
+                  mapQuery: '三角港 海のピラミッド',
+                  note: '停留充裕的 2 小時！步行 2 分鐘拍白色螺旋「海之金字塔」，接著到港邊海景餐廳（如漁師の館或物產館周邊）悠閒享用現撈海鮮丼與天草鯛魚料理。',
                   completed: false
                 },
                 {
                   id: 'km-d5-4',
-                  time: '13:20',
-                  duration: '停留 01時20分',
-                  category: 'shop',
-                  title: '唐吉訶德 熊本下通店',
-                  mapQuery: 'ドン・キホーテ 熊本下通店',
-                  note: '最後補齊藥妝、零食與幼兒用品，滿額記得辦理免稅手續。',
+                  time: '13:31',
+                  duration: '車程 00時52分',
+                  category: 'drive',
+                  title: '搭乘 JR 三角線普通車 返回熊本站（14:23 抵達）',
+                  mapQuery: '三角駅',
+                  note: '務必準時搭上 13:31 這班車（大人 ¥860、Freya 免費），14:23 準時回到 JR 熊本站。',
                   completed: false
                 },
                 {
                   id: 'km-d5-5',
-                  time: '14:45',
-                  duration: '停留 01時15分',
-                  category: 'spot',
-                  title: '熊本市區午茶＆回飯店整理戰利品入箱',
-                  mapQuery: '下通商店街 熊本',
-                  note: '帶長輩與 Freya 找間咖啡廳休息吃甜點，並回到 OMO5 熊本領取行李、將戰利品妥善裝箱。',
+                  time: '14:25',
+                  duration: '停留 00時45分',
+                  category: 'shop',
+                  title: '熊本站「肥後よかモン市場」伴手禮巡禮 → 返回 OMO5 飯店',
+                  mapQuery: '肥後よかモン市場',
+                  note: '在車站 1 樓伴手禮街買齊最後點心，約 15:10 搭兩台計程車返回 OMO5 熊本（約 10 分鐘車程），領取大件行李並整理戰利品入箱、上洗手間。',
                   completed: false
                 },
                 {
                   id: 'km-d5-6',
-                  time: '16:15',
-                  duration: '停留 00時55分',
+                  time: '16:00',
+                  duration: '車程 00時45分',
                   category: 'drive',
-                  title: '通町筋站 搭乘機場利木津巴士前往熊本機場',
-                  mapQuery: '通町筋 バス停 熊本',
-                  note: '飯店樓下即是「通町筋」巴士站！免預約直接排隊上車，車程約 45–50 分鐘直達阿蘇熊本機場航廈門口。',
+                  title: 'OMO5 熊本門口搭乘「預約機場接送專車」直達熊本機場',
+                  mapQuery: 'OMO5熊本 by 星野リゾート',
+                  note: '事先預約 8–9 人座廂型包車專車（備註 5 大 1 小＋1 張幼兒安全座椅＋約 5 件 28 吋行李＋折疊推車），飯店門口直接上車免排隊搬行李，約 16:45–17:00 從容直達航廈！',
                   completed: false
                 },
                 {
                   id: 'km-d5-7',
-                  time: '17:10',
-                  duration: '停留 02時05分',
+                  time: '16:50',
+                  duration: '停留 02時25分',
                   category: 'drive',
-                  title: '阿蘇熊本機場 (KMJ) 報到＆最後免稅店採買',
+                  title: '阿蘇熊本機場 (KMJ) 報到＆免稅店採買',
                   mapQuery: '阿蘇くまもと空港',
                   note: '起飛前 2 小時辦理星宇航空報到與行李託運，出境後還可逛熊本機場全新免稅店與美食區。',
                   completed: false
@@ -1100,11 +1132,11 @@
             {
               id: 'bk-km-t3',
               type: 'transit',
-              title: 'JR 觀光列車「坐 A 列車去吧」＆ 機場利木津巴士',
-              subtitle: '03/26 10:21 熊本→三角觀光列車（回程搭一般 JR）｜ 03/27 16:15 通町筋直達機場',
-              location: 'JR 熊本站 ↔ JR 三角站 ／ 通町筋站（OMO5 熊本樓下）',
-              details: '去程搭 A 列車全車指定席（大人 ¥2,650、2 歲 Freya 免費）：2027/02/19（乘車日前一週）可先上 JR 九州官網提交「事前受付」預約申請，2027/02/26 台灣時間 09:00 正式開賣確認，首選「1 號車廂」右側靠海 A、B 席（離吧台與蓋章處最近）；回程於三角港吃完午餐後搭 13:31 JR 普通車（大人 ¥860）；最後一天從通町筋搭機場巴士直達航廈。',
-              copyText: '特急 A列車で行こう 熊本駅'
+              title: 'JR 觀光列車「坐 A 列車去吧」＆ 預約機場接送專車',
+              subtitle: '03/27 (六) 10:21 熊本→三角觀光列車（週六保證行駛）｜ 16:00 OMO5 門口專車直達機場',
+              location: 'JR 熊本站 ↔ JR 三角站 ／ OMO5 熊本門口 → 阿蘇熊本機場',
+              details: '去程搭 A 列車全車指定席（大人 ¥2,650、2 歲 Freya 免費）：2027/02/20（乘車日前一週）可先上 JR 九州官網提交「事前受付」預約申請，2027/02/27 台灣時間 09:00 正式開賣確認，首選「1 號車廂」右側靠海 A、B 席（離吧台與蓋章處最近）；回程搭 13:31 JR 普通車（14:23 抵熊本站），搭計程車回 OMO5 領取寄放行李並搭乘 16:00 預約廂型專車直達機場航廈。',
+              copyText: '特急 A列車で行こう 熊本駅 / OMO5熊本'
             }
           ],
           packing: [
@@ -1123,12 +1155,12 @@
             { id: 'pk-13', category: 'tech', name: '日本上網 eSIM / 漫遊開通、行動電源與多孔萬用轉接頭', checked: false }
           ],
           expenses: [
-            { id: 'ex-km-1', title: 'TOYOTA 租車 3 日（含安全座椅、ETC、全險與甲租乙還）', category: 'transport', payer: '瑋哥', currency: 'JPY', amount: 34500 },
-            { id: 'ex-km-2', title: 'GRAND VERDE RESORT 豪華球形帳篷露營（一泊二食）', category: 'hotel', payer: '品絜', currency: 'JPY', amount: 68000 },
-            { id: 'ex-km-3', title: 'OMO5 熊本 by 星野集團（2 晚家庭房）', category: 'hotel', payer: '品絜', currency: 'TWD', amount: 18500 },
-            { id: 'ex-km-4', title: 'JR 觀光列車「坐 A 列車去吧」去程＋回程普通車（5 大 1 小）', category: 'transport', payer: '超哥', currency: 'JPY', amount: 17550 },
-            { id: 'ex-km-5', title: '九州自然動物公園門票＆早場叢林巴士', category: 'shopping', payer: '村哥', currency: 'JPY', amount: 19500 },
-            { id: 'ex-km-6', title: 'IMAKIN食堂 赤牛丼＆由布釜飯「心」全家午餐', category: 'food', payer: '青姊', currency: 'JPY', amount: 24000 }
+            { id: 'ex-km-1', title: 'TOYOTA 租車 3 日（含安全座椅、ETC、全險與甲租乙還）', category: 'transport', payer: '瑋哥', currency: 'JPY', amount: 34500, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] },
+            { id: 'ex-km-2', title: 'GRAND VERDE RESORT 豪華球形帳篷露營（一泊二食）', category: 'hotel', payer: '品絜', currency: 'JPY', amount: 68000, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] },
+            { id: 'ex-km-3', title: 'OMO5 熊本 by 星野集團（2 晚家庭房）', category: 'hotel', payer: '品絜', currency: 'TWD', amount: 18500, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] },
+            { id: 'ex-km-4', title: 'JR 觀光列車「坐 A 列車去吧」去程＋回程普通車（5 大 1 小）', category: 'transport', payer: '超哥', currency: 'JPY', amount: 17550, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] },
+            { id: 'ex-km-5', title: '九州自然動物公園門票＆早場叢林巴士', category: 'shopping', payer: '村哥', currency: 'JPY', amount: 19500, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] },
+            { id: 'ex-km-6', title: 'IMAKIN食堂 赤牛丼＆由布釜飯「心」全家午餐', category: 'food', payer: '青姊', currency: 'JPY', amount: 24000, splitCount: 5, splitMembers: ['品絜', '瑋哥', '村哥', '青姊', '超哥'] }
           ]
         }
       ]
@@ -1706,6 +1738,41 @@
     // =========================================================================
     // 7. 旅費記帳本與圓餅圖渲染
     // =========================================================================
+    function handleSplitCountChange(val) {
+      const count = Math.max(1, parseInt(val, 10) || 1);
+      const checkboxes = Array.from(document.querySelectorAll('.exp-member-cb'));
+      checkboxes.forEach((cb, idx) => {
+        cb.checked = idx < Math.min(count, checkboxes.length);
+      });
+      updateSplitPreview();
+    }
+
+    function handleSplitMemberCheckbox() {
+      const checkedCount = document.querySelectorAll('.exp-member-cb:checked').length;
+      const selectEl = document.getElementById('exp-split-count');
+      if (checkedCount >= 1 && checkedCount <= 6) {
+        selectEl.value = String(checkedCount);
+      }
+      updateSplitPreview();
+    }
+
+    function updateSplitPreview() {
+      const rate = Number(appState.exchangeRate) || 0.215;
+      const currency = document.getElementById('exp-currency')?.value || 'JPY';
+      const amount = parseFloat(document.getElementById('exp-amount')?.value) || 0;
+      const splitCount = Math.max(1, parseInt(document.getElementById('exp-split-count')?.value, 10) || 5);
+      const previewEl = document.getElementById('exp-split-preview');
+      if (!previewEl) return;
+
+      const perPerson = amount / splitCount;
+      if (currency === 'JPY') {
+        const twdPerPerson = Math.round(perPerson * rate);
+        previewEl.textContent = `¥ ${Math.round(perPerson).toLocaleString()} / 人（約 NT$ ${twdPerPerson.toLocaleString()}）`;
+      } else {
+        previewEl.textContent = `NT$ ${Math.round(perPerson).toLocaleString()} / 人`;
+      }
+    }
+
     function renderExpenses() {
       const trip = getActiveTrip();
       const rate = Number(appState.exchangeRate) || 0.215;
@@ -1714,12 +1781,15 @@
       const expenses = trip.expenses || [];
       let totalTwd = 0;
       let totalJpyOnly = 0;
+      let perPersonShareSumTwd = 0;
       const catTotals = { transport: 0, hotel: 0, food: 0, shopping: 0 };
 
       expenses.forEach(ex => {
+        const splitCount = Math.max(1, Number(ex.splitCount) || 5);
         const twdVal = ex.currency === 'JPY' ? ex.amount * rate : ex.amount;
         if (ex.currency === 'JPY') totalJpyOnly += ex.amount;
         totalTwd += twdVal;
+        perPersonShareSumTwd += twdVal / splitCount;
         if (catTotals[ex.category] !== undefined) {
           catTotals[ex.category] += twdVal;
         }
@@ -1727,7 +1797,7 @@
 
       document.getElementById('total-twd-display').textContent = `NT$ ${Math.round(totalTwd).toLocaleString()}`;
       document.getElementById('total-jpy-display').textContent = `¥ ${Math.round(totalJpyOnly).toLocaleString()}`;
-      document.getElementById('per-adult-display').textContent = `NT$ ${Math.round(totalTwd / 5).toLocaleString()}`;
+      document.getElementById('per-adult-display').textContent = `NT$ ${Math.round(perPersonShareSumTwd).toLocaleString()}`;
 
       // 渲染分類進度條與 SVG 圓餅圖
       const svg = document.getElementById('expense-donut-svg');
@@ -1769,14 +1839,24 @@
       } else {
         listEl.innerHTML = expenses.map(ex => {
           const meta = EXPENSE_CAT_META[ex.category] || EXPENSE_CAT_META.food;
+          const splitCount = Math.max(1, Number(ex.splitCount) || 5);
+          const perPersonRaw = ex.amount / splitCount;
           const twdEquiv = ex.currency === 'JPY' ? Math.round(ex.amount * rate) : Math.round(ex.amount);
+          const perPersonTwd = Math.round(twdEquiv / splitCount);
+          const memberLabel = Array.isArray(ex.splitMembers) && ex.splitMembers.length > 0 && ex.splitMembers.length === splitCount
+            ? `（${ex.splitMembers.join('、')}）`
+            : '';
+          const splitText = splitCount === 1
+            ? '1 人獨享'
+            : `${splitCount} 人平分 · 每人 ${ex.currency === 'JPY' ? '¥' : 'NT$'}${Math.round(perPersonRaw).toLocaleString()}${ex.currency === 'JPY' ? ` (≈NT$${perPersonTwd.toLocaleString()})` : ''}`;
+
           return `
             <div class="py-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="px-2.5 py-1 rounded-xl text-xs font-semibold ${meta.bg} ${meta.text} shrink-0">${meta.label}</span>
-                <div class="min-w-0">
+              <div class="flex items-start sm:items-center gap-3 min-w-0">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-semibold ${meta.bg} ${meta.text} shrink-0 mt-0.5 sm:mt-0">${meta.label}</span>
+                <div class="min-w-0 space-y-0.5">
                   <p class="text-sm font-semibold text-morandi-ink truncate">${escapeHtml(ex.title)}</p>
-                  <p class="text-[11px] text-morandi-muted">付款人：${escapeHtml(ex.payer)}</p>
+                  <p class="text-[11px] text-morandi-muted">付款人：${escapeHtml(ex.payer)} · <span class="text-morandi-sageDark font-medium">${escapeHtml(splitText)}</span>${escapeHtml(memberLabel)}</p>
                 </div>
               </div>
               <div class="flex items-center gap-3 shrink-0">
@@ -1793,6 +1873,7 @@
         }).join('');
       }
 
+      updateSplitPreview();
       if (window.lucide) lucide.createIcons();
     }
 
@@ -1809,18 +1890,25 @@
     function handleAddExpense(e) {
       e.preventDefault();
       const trip = getActiveTrip();
+      const splitCount = Math.max(1, parseInt(document.getElementById('exp-split-count').value, 10) || 5);
+      const splitMembers = Array.from(document.querySelectorAll('.exp-member-cb:checked')).map(cb => cb.value);
+
       trip.expenses.unshift({
         id: `ex-${Date.now()}`,
         title: document.getElementById('exp-title').value.trim(),
         category: document.getElementById('exp-category').value,
         payer: document.getElementById('exp-payer').value,
         currency: document.getElementById('exp-currency').value,
-        amount: parseFloat(document.getElementById('exp-amount').value)
+        amount: parseFloat(document.getElementById('exp-amount').value),
+        splitCount,
+        splitMembers
       });
       saveAppState();
       e.target.reset();
+      document.getElementById('exp-split-count').value = '5';
+      document.querySelectorAll('.exp-member-cb').forEach(cb => { cb.checked = true; });
       renderExpenses();
-      showToast('已儲存旅費紀錄');
+      showToast(`已儲存旅費紀錄（${splitCount} 人平分）`);
     }
 
     function deleteExpense(id) {
@@ -1846,10 +1934,10 @@
       const trip = getActiveTrip();
       document.getElementById('trip-modal-title').textContent = '編輯旅程資訊';
       document.getElementById('trip-form-mode').value = 'edit';
-      document.getElementById('trip-short-name').value = trip.shortName;
-      document.getElementById('trip-full-title').value = trip.fullTitle;
-      document.getElementById('trip-start-date').value = trip.startDate;
-      document.getElementById('trip-end-date').value = trip.endDate;
+      document.getElementById('trip-short-name').value = trip.shortName || '';
+      document.getElementById('trip-full-title').value = trip.fullTitle || '';
+      document.getElementById('trip-start-date').value = trip.startDate || '2027-03-23';
+      document.getElementById('trip-end-date').value = trip.endDate || '2027-03-27';
       document.getElementById('trip-members-input').value = (trip.members || []).join('、');
       document.getElementById('trip-weather-input').value = trip.weatherNote || '';
 
@@ -1859,14 +1947,14 @@
     }
 
     function openAddTripModal() {
-      document.getElementById('trip-modal-title').textContent = '建立新家族旅程';
+      document.getElementById('trip-modal-title').textContent = '新增家族旅程';
       document.getElementById('trip-form-mode').value = 'add';
       document.getElementById('trip-short-name').value = '';
       document.getElementById('trip-full-title').value = '';
-      document.getElementById('trip-start-date').value = '2027-06-01';
-      document.getElementById('trip-end-date').value = '2027-06-05';
+      document.getElementById('trip-start-date').value = '2027-05-01';
+      document.getElementById('trip-end-date').value = '2027-05-05';
       document.getElementById('trip-members-input').value = '品絜、瑋哥、Freya（2歲）、村哥、青姊、超哥';
-      document.getElementById('trip-weather-input').value = '全家人快樂出遊，記得多拍合照！';
+      document.getElementById('trip-weather-input').value = '祝全家人旅途平安順心！';
 
       const modal = document.getElementById('trip-modal');
       modal.classList.remove('hidden');
@@ -1886,7 +1974,46 @@
         .filter(Boolean);
       const weatherNote = document.getElementById('trip-weather-input').value.trim();
 
-      if (mode === 'edit') {
+      if (mode === 'add') {
+        const newTripId = `trip-${Date.now()}`;
+        appState.trips.push({
+          id: newTripId,
+          shortName,
+          fullTitle,
+          badge: '家族專屬旅行',
+          startDate,
+          endDate,
+          dateDisplay: `${startDate.replace(/-/g, '/')} – ${endDate.replace(/-/g, '/')}`,
+          flightBrief: '快樂出發・平安回家',
+          members,
+          weatherNote,
+          days: [
+            {
+              dayNum: 1,
+              date: startDate.replace(/-/g, '/'),
+              theme: '愉快出發日',
+              items: [
+                {
+                  id: `item-${Date.now()}`,
+                  time: '09:00',
+                  duration: '停留 01時00分',
+                  category: 'drive',
+                  title: '集合出發',
+                  mapQuery: '',
+                  note: '確認護照與隨身行李，快樂啟程！',
+                  completed: false
+                }
+              ]
+            }
+          ],
+          bookings: [],
+          packing: JSON.parse(JSON.stringify(DEFAULT_DATA.trips[0].packing)),
+          expenses: []
+        });
+        appState.activeTripId = newTripId;
+        selectedDayNum = 1;
+        showToast('已建立新旅程');
+      } else {
         const trip = getActiveTrip();
         trip.shortName = shortName;
         trip.fullTitle = fullTitle;
@@ -1896,29 +2023,6 @@
         trip.members = members;
         trip.weatherNote = weatherNote;
         showToast('旅程資訊已更新');
-      } else {
-        const newId = `trip-${Date.now()}`;
-        appState.trips.push({
-          id: newId,
-          shortName,
-          fullTitle,
-          badge: '家族新旅程',
-          startDate,
-          endDate,
-          dateDisplay: `${startDate.replace(/-/g, '/')} – ${endDate.replace(/-/g, '/')}`,
-          flightBrief: '快樂出發・平安回家',
-          members,
-          weatherNote,
-          days: [
-            { dayNum: 1, date: startDate.replace(/-/g, '/'), theme: '快樂出發第一天', items: [] }
-          ],
-          bookings: [],
-          packing: JSON.parse(JSON.stringify(DEFAULT_DATA.trips[0].packing)),
-          expenses: []
-        });
-        appState.activeTripId = newId;
-        selectedDayNum = 1;
-        showToast('已建立新家族旅程');
       }
 
       saveAppState();
@@ -1927,9 +2031,24 @@
     }
 
     function printTravelHandbook() {
+      const prevShowAll = showAllDays;
       showAllDays = true;
       renderItinerary();
-      setTimeout(() => window.print(), 150);
+      setTimeout(() => {
+        window.print();
+        if (!prevShowAll) {
+          showAllDays = false;
+          renderItinerary();
+        }
+      }, 150);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     function openResetModal() {
@@ -1943,20 +2062,14 @@
       appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
       selectedDayNum = 1;
       showAllDays = false;
-      saveAppState();
       closeModal('reset-modal');
       renderAll();
-      showToast('已恢復為預設《2027熊本-由布院》完整行程');
+      showToast('已還原為預設《2027 熊本－由布院》行程');
     }
 
-    function closeModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
+    // =========================================================================
+    // 9. 全畫面總渲染與頁面載入啟動
+    // =========================================================================
     function renderAll() {
       renderTripSwitcher();
       renderHeroSection();
@@ -1967,8 +2080,7 @@
       switchMainTab(currentMainTab);
     }
 
-    // 頁面載入完成後初始化
-    document.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {
       renderAll();
     });
   </script>
