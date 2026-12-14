@@ -229,7 +229,7 @@
             </div>
           </div>
           <div class="text-[11px] text-white/90 bg-white/15 rounded-xl px-2.5 py-1.5 flex items-center justify-between">
-            <span id="hero-flight-brief" class="truncate">星宇 JX316 台中→熊本 / JX317 19:15→21:05</span>
+            <span id="hero-flight-brief" class="truncate">星宇 JX316 15:00→18:15 ｜ JX317 19:15→20:45</span>
             <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0 ml-1"></i>
           </div>
         </div>
@@ -667,9 +667,9 @@
 
   <script>
     // =========================================================================
-    // 1. 預設資料結構 (更新 Storage Key 為 v13 採用寄放OMO5飯店大廳＋預約機場接送專車)
+    // 1. 預設資料結構 (更新 Storage Key 為 v14 修正倒數卡片下方航班起降時間)
     // =========================================================================
-    const STORAGE_KEY = 'travel_handbook_2027_kumamoto_v13';
+    const STORAGE_KEY = 'travel_handbook_2027_kumamoto_v14';
 
     const DEFAULT_DATA = {
       activeTripId: 'trip-kumamoto-2027',
@@ -682,8 +682,8 @@
           badge: '5天4夜 · 5大1小九州親子自駕',
           startDate: '2027-03-23',
           endDate: '2027-03-27',
-          dateDisplay: '2027/03/23 (二) – 03/27 (六) 21:05 返抵台中',
-          flightBrief: '星宇 JX316 台中→熊本 / JX317 19:15→21:05',
+          dateDisplay: '2027/03/23 (二) – 03/27 (六) 20:45 返抵台中',
+          flightBrief: '星宇 JX316 15:00→18:15 ｜ JX317 19:15→20:45',
           members: ['品絜', '瑋哥', 'Freya（2歲）', '村哥', '青姊', '超哥'],
           weatherNote: '3月下旬九州氣溫約 8°C–18°C，櫻花初綻且日夜溫差大。阿蘇草千里與由布院早晚風涼，建議長輩與 2 歲 Freya 採「洋蔥式穿搭」並備好防風外套與保濕乳液。',
           days: [
@@ -694,12 +694,12 @@
               items: [
                 {
                   id: 'km-d1-1',
-                  time: '12:30',
+                  time: '13:00',
                   duration: '報到＆飛行',
                   category: 'drive',
-                  title: '星宇航空 JX316｜臺中國際機場 (RMQ) 出發',
+                  title: '星宇航空 JX316｜15:00 臺中 (RMQ) 出發 → 18:15 抵達熊本 (KMJ)',
                   mapQuery: '臺中國際機場',
-                  note: '建議起飛前 2 小時抵達台中機場辦理報到（約 14:40–15:00 起飛，視夏季班表微調），善用長輩與兩歲幼兒優先登機，嬰兒推車可申請機邊託運。',
+                  note: '建議起飛前 2 小時（13:00）抵達台中清泉崗機場辦理報到（15:00 起飛、18:15 抵達熊本，實際起降依夏季班表為準），善用長輩與兩歲幼兒優先登機，嬰兒推車可申請機邊託運。',
                   completed: false
                 },
                 {
@@ -1073,9 +1073,9 @@
                 {
                   id: 'km-d5-8',
                   time: '19:15',
-                  duration: '飛行 02時50分',
+                  duration: '飛行 02時30分',
                   category: 'drive',
-                  title: '星宇航空 JX317｜19:15 熊本出發 → 21:05 抵達臺中國際機場 (RMQ)',
+                  title: '星宇航空 JX317｜19:15 熊本出發 → 20:45 抵達臺中國際機場 (RMQ)',
                   mapQuery: '臺中國際機場',
                   note: '帶著滿滿的阿蘇草原回憶、動物園笑容與戰利品，平安快樂返抵台中溫暖的家！',
                   completed: false
@@ -1115,7 +1115,7 @@
               id: 'bk-km-t1',
               type: 'flight',
               title: '星宇航空 STARLUX｜台中 ↔ 熊本直飛',
-              subtitle: '去程 03/23 JX316（18:15 抵熊本）｜回程 03/27 JX317（19:15 熊本 → 21:05 台中）',
+              subtitle: '去程 03/23 JX316（15:00 台中 → 18:15 熊本）｜回程 03/27 JX317（19:15 熊本 → 20:45 台中）',
               location: '臺中國際機場 (RMQ) ↔ 阿蘇熊本機場 (KMJ)',
               details: '台中直飛九州省去桃園往返舟車勞頓！帶長輩與兩歲幼兒 Freya 記得申請嬰兒推車機邊託運與優先登機服務。',
               copyText: 'STARLUX JX316 JX317 台中 熊本'
